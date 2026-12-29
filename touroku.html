@@ -1,0 +1,11 @@
+<div class="txt"><h1>作ったゲームを、AIが遊びます。</h1>
+<p class="story" style="margin-top:20px">アドレスを送ると、AIが遊んで、短い動画と感想のページを作ります。動画と画面は、宣伝に自由に使ってください。無料です。</p>
+<form id="f" novalidate><label>ゲームのアドレス<input type="url" name="url" required placeholder="https://" inputmode="url"></label>
+<label>お名前（ページに出ます。空でもかまいません）<input type="text" name="name" maxlength="60" autocomplete="nickname"></label>
+<label>連絡先（ページには出ません。迷った所のメモを受け取りたい方だけ）<input type="text" name="contact" maxlength="120" placeholder="メールか X の @ID"></label>
+<label class="ck"><input type="checkbox" name="ok"><span>自分が作ったゲームです。遊んだ画面と動画、感想、点数を載せてよいです。</span></label>
+<div class="hp" aria-hidden="true"><input type="text" name="site" tabindex="-1" autocomplete="off"></div>
+<p style="margin-top:30px"><button class="go" type="submit">送る</button></p><p id="msg" role="status"></p></form>
+<p>ブラウザでそのまま遊べて、ログインがいらないものに限ります。載せるまでの日数はお約束できません。</p>
+<h2 id="hazusu">掲載を直す・外す</h2><p>作った方からの「外してほしい」には、理由をうかがわずに応じます。<a href="https://yuichi916.github.io/irai.html">連絡の窓口</a>から、作品名を書いて送ってください。</p></div>
+<script src="touroku.js" defer></script>

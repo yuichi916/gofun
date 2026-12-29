@@ -1,0 +1,7 @@
+runs/
+tmp/
+local.json
+data/candidates.json
+data/seen.json
+__pycache__/
+data/

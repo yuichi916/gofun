@@ -1,0 +1,24 @@
+// 登録: 依頼フォームと同じ Google フォームへ直接送る。サーバーは持たない
+(function () {
+  var URL_ = 'https://docs.google.com/forms/d/e/1FAIpQLSd0WUokcR0niZOxNHjgecKuNDGaL8Kq4KslaOXOQZLczzbx8w/formResponse';
+  var f = document.getElementById('f'), m = document.getElementById('msg'), t0 = Date.now(), b = f.querySelector('button');
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = {}; ['url', 'name', 'contact', 'site'].forEach(function (k) { v[k] = f.elements[k].value.trim(); });
+    if (v.site) { m.textContent = '受け取りました。'; return; }
+    var u; try { u = new URL(v.url); } catch (e) {}
+    if (!u || u.protocol !== 'https:' || u.hostname.indexOf('.') < 0) { m.textContent = 'https:// から始まる、ゲームのアドレスを入れてください。'; f.elements.url.focus(); return; }
+    if (!f.elements.ok.checked) { m.textContent = '載せてよいか、チェックを入れてください。'; f.elements.ok.focus(); return; }
+    if (Date.now() - t0 < 3000) { m.textContent = 'まだ送っていません。もう一度「送る」を押してください。'; return; }
+    var p = new URLSearchParams();
+    p.set('entry.692179555', '頼みたいこと');
+    p.set('entry.1718590606', '【五分あそび登録】\nURL: ' + u.href + '\n名前: ' + v.name + '\n掲載に同意: はい');
+    p.set('entry.137694437', v.contact || 'なし');
+    p.set('entry.1150882893', 'いいえ');
+    if (v.name) p.set('entry.2142079161', v.name);
+    b.disabled = true; m.textContent = '送っています…';
+    fetch(URL_, { method: 'POST', mode: 'no-cors', body: p }).then(function () {
+      f.reset(); m.textContent = '受け取りました。AIが順番に遊びます。';
+    }).catch(function () { m.textContent = '送れませんでした。通信を確かめて、もう一度押してください。'; }).then(function () { b.disabled = false; });
+  });
+})();
