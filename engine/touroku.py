@@ -49,5 +49,7 @@ def main():
             if not v['web_ok']: d['web_held']=d['web']; d['web']=''
             d['pr_check']=v['why']; print(i,v)
         f.write_text(json.dumps(dict(id=i,source='touroku',**d),ensure_ascii=False,indent=1),'utf8'); n+=1
+    sys.path.insert(0,str(pathlib.Path(__file__).parent)); import koe
+    k=koe.take(rows,K.get('me'),{p.stem for p in (R/'data/games').glob('*.json')}); print('新しい感想',k)
     print('回答',max(0,len(rows)-1),'新しい登録',n)
 if __name__=='__main__': main()

@@ -1,5 +1,5 @@
 # 1作品を 遊ぶ → 照合 → 採点 → 動画 まで通す: python engine/pipeline.py <id>
-import json,sys,subprocess,pathlib,time,socket,shutil,concurrent.futures as cf
+import os,json,sys,subprocess,pathlib,time,socket,shutil,concurrent.futures as cf
 sys.stdout.reconfigure(encoding='utf8'); ROOT=pathlib.Path(__file__).parent.parent
 def sch(p): return dict(type='object',additionalProperties=False,required=list(p),properties=p)
 S=dict(type='string'); N=dict(type='integer'); B=dict(type='boolean')
@@ -21,7 +21,7 @@ SADD='''
 - ok_to_publish を false にするのは、開けない、ログインしないと何もできない、個人情報を入れないと使えない、成人向け、出会い、賭け事、投資や借金の勧誘、医療の診断をうたうもの、差別や実在の人への攻撃、他社の素材や名前の流用。ゲームでないことは理由にしない。
 - 紹介文では「ゲーム」と書かない。'''
 def claude(prompt,schema,allow,timeout):
-    r=subprocess.run(['claude','-p','--safe-mode','--strict-mcp-config','--model','sonnet','--tools',','.join({a.split('(')[0] for a in allow}),'--allowedTools',*allow,'--no-session-persistence','--output-format','json','--json-schema',json.dumps(schema,ensure_ascii=False)],input=prompt,capture_output=True,encoding='utf8',errors='replace',cwd=ROOT,timeout=timeout)
+    r=subprocess.run(['claude','-p','--safe-mode','--strict-mcp-config','--model',os.environ.get('GOFUN_MODEL','sonnet'),'--tools',','.join({a.split('(')[0] for a in allow}),'--allowedTools',*allow,'--no-session-persistence','--output-format','json','--json-schema',json.dumps(schema,ensure_ascii=False)],input=prompt,capture_output=True,encoding='utf8',errors='replace',cwd=ROOT,timeout=timeout)
     d=json.loads(r.stdout); d=d[-1] if isinstance(d,list) else d
     if not d.get('structured_output'): raise RuntimeError(str(d)[:400])
     return d['structured_output'],d.get('total_cost_usd',0)

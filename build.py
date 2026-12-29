@@ -17,6 +17,14 @@ def near(g,n=3):
     # 好みの近い作品。点数や順位は使わない
     a=g['traits']; d=lambda b:((a['tempo']-b['tempo'])**2+(a['think']-b['think'])**2)**.5-18*len(set(a['feel'])&set(b['feel']))
     return sorted((x for x in TR if x['id']!=g['id']),key=lambda x:d(x['traits']))[:n]
+KOE=json.loads((R/'data/koe.json').read_text('utf8')) if (R/'data/koe.json').exists() else []
+KOE=[k for k in KOE if k['ok']][::-1]
+def koe(g):
+    # 人の感想。AI が書いた文とは分けて出す
+    L=[k for k in KOE if k['id']==g['id']]; one=lambda k:f'<blockquote class="{"own" if k["owner"] else ""}"><p>{h(k["text"])}</p><cite>{"運営者" if k["owner"] else h(k["name"] or "名前なし")}　{h(k["date"].replace("-","/"))}</cite></blockquote>'
+    mine=''.join(one(k) for k in L if k['owner']); oth=''.join(one(k) for k in L if not k['owner'])[:200000]
+    return (f'<h2>運営者の感想</h2>{mine}' if mine else '')+f'''<h2 id="koe">遊んだ人の感想</h2>{oth or '<p>まだありません。最初のひとりになってください。</p>'}
+<form id="kf" class="kf" data-id="{g["id"]}" novalidate><label>あなたの感想<textarea name="text" rows="3" maxlength="300" placeholder="ひとことでも、作った人の力になります"></textarea></label><label>お名前<i>任意</i><input type="text" name="name" maxlength="30" autocomplete="nickname"></label><div class="hp" aria-hidden="true"><input type="text" name="site" tabindex="-1" autocomplete="off"></div><p class="hint">人が遊んだ感想だけを載せています。内容を確かめてから、このページに載せます。</p><p><button class="go" type="submit">感想を送る</button></p><p id="kmsg" role="status"></p></form><script src="../koe.js" defer></script>'''
 def page(path,title,desc,body,og='og.jpg',ld=''):
     up='../' if '/' in path else ''; url=BASE+path.replace('index.html','')
     (S/path).parent.mkdir(parents=True,exist_ok=True)
@@ -52,7 +60,7 @@ def detail(g,i=None):
     page(f'g/{g["id"]}.html',f'{r["title"]}｜{r["one_line"]}｜五分あそび',r['praise'],f'''<div class="hd">{tag}<h1>{h(r["praise"])}</h1><p class="lead"><b>{h(r["title"])}</b>　{h(r["one_line"])}</p></div>
 <div class="ph big">{med}</div><p class="act"><a class="go" href="{h(g["url"])}" rel="noopener" data-goatcounter-click="asobu-{g["id"]}">{do}る</a><a class="sub" href="{share}" rel="noopener">Xで教える</a></p><p class="src">{src}　言語 {h(r["languages"].split("（")[0][:30])}</p>{pr}
 <h2>{do}た</h2><p class="story">{h(r["story"])}</p>{score}<h2>よかったところ</h2>{good}<h2>こんな人に</h2><p class="story">{h(r["for_whom"])}</p>
-{like}{free}<div class="note">{h(r["date"].replace("-","/"))} に、AIが{mm(r["played"])}{"使って" if sv else "遊んで"}書きました。{h(r["how_far"])}<br>確かめていないこと: {h(r["limits"])}</div>''',f'm/{g["id"]}/og.jpg',ld)
+{koe(g)}{like}{free}<div class="note">{h(r["date"].replace("-","/"))} に、AIが{mm(r["played"])}{"使って" if sv else "遊んで"}書きました。{h(r["how_far"])}<br>確かめていないこと: {h(r["limits"])}</div>''',f'm/{g["id"]}/og.jpg',ld)
 for i,g in enumerate(rank,1): detail(g,i)
 for g in rest+own+SV: detail(g)
 top=''.join(item(g,i,'first' if i==1 else 'third') for i,g in enumerate(rank,1))
@@ -60,10 +68,12 @@ hero=next((g for g in rank if g['id']=='twang'),rank[0])
 def spots(gs,cls=''): return f'<div class="map {cls}" aria-label="ゲームの地図"><i class="ax t">じっくり考える</i><i class="ax b">考えずに手が動く</i><i class="ax l">のんびり</i><i class="ax r">いそがしい</i>'+''.join(f'<a class="sp" data-id="{g["id"]}" data-x="{g["traits"]["tempo"]}" data-y="{g["traits"]["think"]}" href="g/{g["id"]}.html" data-t="{h(g["review"]["title"])}" aria-label="{h(g["review"]["title"])}"><img src="m/{g["id"]}/{g["review"]["cover"]:03d}.webp" alt="" loading="lazy" width="1280" height="720"></a>' for g in gs)+'<b class="tip" hidden></b></div>'
 ex=next((g for g in rank if g['id']=='unreadable'),rank[0])
 WORRY=[('AIを使って作ったけど、出していいのかな','AIを使って作ったものは、すべて歓迎です。絵も、音楽も、プログラムも。隠さなくて大丈夫です'),('作ったのに、誰にも遊ばれない','送ると、まず1回遊ばれます。フォロワーの数は関係ありません'),('紹介文も動画も、作る気力が残っていない','見どころ動画と感想のページができます。文も画面も動画も、自由に転載できます'),('どこでつまずかれるのか、自分では分からない','初めて触って迷った所を、画面つきのメモで作った人にだけ渡します'),('告知しても、その日のうちに流れて消える','ページはずっと残ります。地図と「1本さがす」から、あとからでも見つかります'),('好きそうな人に、届かない','気分や時間を選んだ人に、合うゲームとして出ます。順位も人気も関係ありません')]
+T={g['id']:g['review']['title'] for g in rank+rest+own+SV}
+vo=[f'<blockquote><p>{h(k["text"])}</p><cite>{"運営者" if k["owner"] else h(k["name"] or "名前なし")}　<a href="g/{k["id"]}.html">{h(T[k["id"]])}</a></cite></blockquote>' for k in KOE if k['id'] in T][:4]
 page('index.html','五分あそび｜作ったのに遊ばれない、を終わらせる','個人で作ったゲームやサービスのアドレスを送ると、見どころ動画と感想のついた紹介ページができ、好みの合う人の前に出ます。無料。',f'''<section class="hero"><div><h1>作ったのに<br>遊ばれない、を<br>終わらせる。</h1><p>個人で作ったゲームやサービスに、最初の紹介ページを。アドレスを送るだけ、無料です。<b>AIを使って作ったものも、すべてOK。</b></p><p class="act"><a class="go" href="touroku.html">作品を送る</a><a class="sub" href="sagasu.html">遊ぶ1本をさがす</a></p></div><a class="ph" href="g/{hero["id"]}.html"><video src="m/{hero["id"]}/v.mp4" poster="m/{hero["id"]}/{hero["review"]["cover"]:03d}.webp" width="1280" height="720" autoplay muted loop playsinline></video><span class="pen">「{h(hero["review"]["title"])}」のページ</span></a></section>
 <h2 class="sec">ひとりで作っていると</h2><dl class="wor">{"".join(f'<div><dt class="pen">{a}</dt><dd>{b}</dd></div>' for a,b in WORRY)}</dl>
 <h2 class="sec">いま載っている{len(TR)}本の地図</h2>{spots(TR)}<p class="act"><a class="go" href="sagasu.html">気分から1本さがす</a><a class="sub" href="matome.html">作る人のための集計</a></p>
-<h2 class="sec">トップ10</h2><div class="grid">{top}</div>'''+(f'<h2 class="sec">ほかの作品</h2><div class="grid">{"".join(item(g,None,"third") for g in rest)}</div>' if rest else '')+(f'<h2 class="sec">ゲーム以外のサービス</h2><div class="grid">{"".join(item(g,None,"third") for g in SV)}</div>' if SV else '')+f'''<div class="call"><p>次は、あなたの作品を。</p><a class="go" href="touroku.html">作品を送る</a></div><h2 class="sec">運営者が作ったゲーム</h2><div class="grid">{"".join(item(g,None,"half" if len(own)==2 else "third") for g in own)}</div><script src="sagasu.js" defer></script>''')
+'''+(f'<h2 class="sec">遊んだ人の感想</h2><div class="vo">{"".join(vo)}</div>' if vo else '')+f'''<h2 class="sec">トップ10</h2><div class="grid">{top}</div>'''+(f'<h2 class="sec">ほかの作品</h2><div class="grid">{"".join(item(g,None,"third") for g in rest)}</div>' if rest else '')+(f'<h2 class="sec">ゲーム以外のサービス</h2><div class="grid">{"".join(item(g,None,"third") for g in SV)}</div>' if SV else '')+f'''<div class="call"><p>次は、あなたの作品を。</p><a class="go" href="touroku.html">作品を送る</a></div><h2 class="sec">運営者が作ったゲーム</h2><div class="grid">{"".join(item(g,None,"half" if len(own)==2 else "third") for g in own)}</div><script src="sagasu.js" defer></script>''')
 # 1本さがす
 Q=[('feel','どんな気分',['すっきりしたい','頭を使いたい','のんびりしたい','点を競いたい','物語や景色にひたりたい']),('session','あそぶ時間',['1分くらい','5分くらい','じっくり']),('words','ことば',['英語は読みたくない','簡単な英語なら読む']),('hands','操作',['マウスだけ'])]
 data=json.dumps([dict(id=g['id'],t=g['review']['title'],p=g['review']['praise'],c=g['review']['cover'],u=g['url'],w=g['review']['for_whom'],**{k:g['traits'][k] for k in('feel','session','words','hands')}) for g in TR],ensure_ascii=False).replace('<','\\u003c')
@@ -89,7 +99,7 @@ page('matome.html','作る人のための集計｜五分あそび',f'個人制�
 <div class="call"><p>あなたのゲームは、どこで迷われるでしょう。</p><a class="go" href="touroku.html">作品を送る</a></div>
 <div class="note">1本を1回ずつ、AIが日本語の人の立場で遊んだ記録からの集計です。{n}本とまだ少なく、選び方にも偏りがあるので、世の中のゲーム全体の割合ではありません。時間はゲームの中の時計で数え、読んだり考えたりした時間は入っていません。作品が増えるたびに、自動で数え直します。</div><script src="sagasu.js" defer></script>''')
 for n,t,d in(('touroku','作品を送る｜五分あそび','作ったゲームやサービスのアドレスを送ると、見どころ動画と感想のついた紹介ページができます。無料です。'),('shikumi','このサイトのしくみ｜五分あそび','どう遊び、どう点をつけ、何を載せないかの決まり。')): page(n+'.html',t,d,(R/f'{n}.html').read_text('utf8'))
-(S/'style.css').write_text(CSS,'utf8'); [shutil.copy(R/f,S/f) for f in('touroku.js','sagasu.js')]; (S/'.nojekyll').write_text('')
+(S/'style.css').write_text(CSS,'utf8'); [shutil.copy(R/f,S/f) for f in('touroku.js','sagasu.js','koe.js')]; (S/'.nojekyll').write_text('')
 (S/'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f3efe4"/><circle cx="32" cy="34" r="22" fill="none" stroke="#c8321f" stroke-width="6"/><path d="M32 34V18M32 34l9 9" stroke="#26231d" stroke-width="5" stroke-linecap="round"/></svg>')
 if rank: Image.open(S/'m'/rank[0]['id']/f'{rank[0]["review"]["cover"]:03d}.webp').convert('RGB').save(S/'og.jpg',quality=86)
 P=['','sagasu.html','matome.html','touroku.html','shikumi.html']+[f'g/{g["id"]}.html' for g in rank+rest+own+SV]
