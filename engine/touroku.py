@@ -2,10 +2,11 @@
 import json,sys,csv,io,re,pathlib,hashlib,urllib.request
 from urllib.parse import urlparse
 import websocket
+MARK=('【初見登録】','【五分あそび登録】')  # 後ろは前の名前
 def parse(b):
     # 「作った人から」より後ろは自由な文。前の項目と混ざらないよう先に切り離す
     a,_,pr=b.replace('\r','').partition('\n作った人から:\n')
-    if '【五分あそび登録】' not in a or '掲載に同意: はい' not in a: return
+    if not any(m in a for m in MARK) or '掲載に同意: はい' not in a: return
     g=lambda k,p: (m[1].strip() if (m:=re.search(rf'^{k}: ({p})$',a,re.M)) else '')
     u=g('URL',r'https://\S+')
     return u and dict(url=u,kind='service' if g('種類','.*')=='サービス' else 'game',author=g('名前','.*')[:60],xid=g('X',r'[A-Za-z0-9_]{1,15}'),web=g('サイト',r'https?://[^\s"<>]{4,200}'),pr=pr.strip()[:400])
@@ -36,7 +37,7 @@ def main():
     x=raw.decode('utf-8-sig','replace')
     n=0; rows=list(csv.reader(io.StringIO(x)))
     for r in rows:
-        b=next((c for c in r if '【五分あそび登録】' in c),None)
+        b=next((c for c in r if any(m in c for m in MARK)),None)
         if not b or '動作確認（運営）' in b: continue
         d=parse(b)
         if not d: continue

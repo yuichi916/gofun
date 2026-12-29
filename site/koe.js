@@ -16,7 +16,7 @@
     if (Date.now() - t0 < 3000) { m.textContent = 'まだ送っていません。もう一度押してください。'; return; }
     var p = new URLSearchParams();
     p.set('entry.692179555', '頼みたいこと');
-    p.set('entry.1718590606', '【五分あそび感想】\n作品: ' + f.dataset.id + '\n名前: ' + n + '\n合言葉: ' + me + '\n感想:\n' + t);
+    p.set('entry.1718590606', '【初見感想】\n作品: ' + f.dataset.id + '\n名前: ' + n + '\n合言葉: ' + me + '\n感想:\n' + t);
     p.set('entry.137694437', 'なし'); p.set('entry.1150882893', 'いいえ');
     b.disabled = true; m.textContent = '送っています…';
     fetch(URL_, { method: 'POST', mode: 'no-cors', body: p }).then(function () { f.elements.text.value = ''; m.textContent = '受け取りました。ふだんは翌朝の更新で載ります。ありがとうございます。'; })

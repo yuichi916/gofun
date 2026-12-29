@@ -5,10 +5,11 @@
 import json,sys,re,hashlib,pathlib,time
 R=pathlib.Path(__file__).parent.parent; P=R/'data/koe.json'
 load=lambda: json.loads(P.read_text('utf8')) if P.exists() else []
+MARK=('【初見感想】','【五分あそび感想】')  # 後ろは前の名前
 def save(K): P.write_text(json.dumps(K,ensure_ascii=False,indent=1),'utf8')
 def parse(b):
     a,_,t=b.replace('\r','').partition('\n感想:\n')
-    if not a.startswith('【五分あそび感想】') or not t.strip(): return
+    if not a.startswith(MARK) or not t.strip(): return
     g=lambda k,p: (m[1].strip() if (m:=re.search(rf'^{k}: ({p})$',a,re.M)) else '')
     i=g('作品','[a-z0-9-]{1,60}'); return i and dict(id=i,name=g('名前','.*')[:30],key=g('合言葉','.*'),text=t.strip()[:300])
 def judge(d):
@@ -18,7 +19,7 @@ def judge(d):
 def take(rows,key,ids):
     K=load(); H={k['h'] for k in K}; n=0
     for r in rows:
-        b=next((c for c in r if c.startswith('【五分あそび感想】')),None); d=b and parse(b)
+        b=next((c for c in r if c.startswith(MARK)),None); d=b and parse(b)
         if not d or d['id'] not in ids: continue
         h=hashlib.sha1('|'.join(r).encode()).hexdigest()[:12]
         if h in H: continue

@@ -16,7 +16,7 @@
     if (Date.now() - t0 < 3000) { m.textContent = 'まだ送っていません。もう一度「送る」を押してください。'; return; }
     var p = new URLSearchParams();
     p.set('entry.692179555', '頼みたいこと');
-    p.set('entry.1718590606', '【五分あそび登録】\nURL: ' + u.href + '\n種類: ' + (f.elements.kind.value === 'service' ? 'サービス' : 'ゲーム') + '\n名前: ' + v.name + '\nX: ' + x + '\nサイト: ' + (w ? w.href : '') + '\n掲載に同意: はい' + (v.pr ? '\n作った人から:\n' + v.pr : ''));
+    p.set('entry.1718590606', '【初見登録】\nURL: ' + u.href + '\n種類: ' + (f.elements.kind.value === 'service' ? 'サービス' : 'ゲーム') + '\n名前: ' + v.name + '\nX: ' + x + '\nサイト: ' + (w ? w.href : '') + '\n掲載に同意: はい' + (v.pr ? '\n作った人から:\n' + v.pr : ''));
     p.set('entry.137694437', v.contact || 'なし');
     p.set('entry.1150882893', 'いいえ');
     if (v.name) p.set('entry.2142079161', v.name);
