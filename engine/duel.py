@@ -2,7 +2,7 @@
 import json,pathlib,sys,functools,concurrent.futures as cf,itertools
 sys.path.insert(0,str(pathlib.Path(__file__).parent)); from pipeline import claude,sch,S,ROOT
 O=ROOT/'data/duels.json'; D=json.loads(O.read_text('utf8')) if O.exists() else {}
-G={p.stem:json.loads(p.read_text('utf8')) for p in (ROOT/'data/games').glob('*.json')}; G={k:g['review'] for k,g in G.items() if g.get('review') and g['source']!='own'}
+G={p.stem:json.loads(p.read_text('utf8')) for p in (ROOT/'data/games').glob('*.json')}; G={k:g['review'] for k,g in G.items() if g.get('review') and g['source']!='own' and g.get('kind')!='service'}
 def ask(a,b):
     def d(k): r=G[k]; return json.dumps(dict(title=r['title'],what=r['one_line'],story=r['story'],good=[x['text'] for x in r['good']],judges=r['judges']),ensure_ascii=False)
     M=lambda k:(ROOT/'site/m'/k/f"{G[k]['cover']:03d}.webp").as_posix()

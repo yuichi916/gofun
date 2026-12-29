@@ -7,7 +7,7 @@ FEEL=['すっきりしたい','頭を使いたい','のんびりしたい','点�
 P100=dict(type='integer',minimum=0,maximum=100)
 ONE=sch(dict(id=S,tempo=P100,think=P100,session=dict(enum=['1分くらい','5分くらい','じっくり']),words=dict(enum=['言葉がいらない','日本語で遊べる','英語が読めれば']),hands=dict(enum=['マウスだけ','キーボードも使う','分からない']),feel=dict(type='array',items=dict(enum=FEEL),minItems=1,maxItems=2),first_shot=N,stuck_kinds=arr(dict(enum=KIND))))
 D={p:json.loads(p.read_text('utf8')) for p in sorted((ROOT/'data/games').glob('*.json'))}
-D={p:g for p,g in D.items() if g.get('review') and g['review']['real_play']!='遊べなかった'}
+D={p:g for p,g in D.items() if g.get('review') and g.get('kind')!='service' and g['review']['real_play']!='遊べなかった'}
 memo=lambda g:{'id':g['id'],**{k:g['review'][k] for k in('title','one_line','story','good','stuck','for_whom','how_far','genre','languages')},'画面の数':len(g['review']['times'])}
 todo=[p for p,g in D.items() if not g.get('traits')]; bad=0
 for k in range(0,len(todo),12):
