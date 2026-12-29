@@ -19,7 +19,7 @@ try:
         g=json.loads(p.read_text('utf8'))
         if not g.get('review') and (R/f'tmp/{p.stem}.log').exists():
             g['tries']=g.get('tries',0)+1; g['failed']=g['tries']>=3; p.write_text(json.dumps(g,ensure_ascii=False,indent=1),'utf8')
-    run('engine/duel.py',t=1200)
+    run('engine/traits.py',t=1200); run('engine/duel.py',t=1200)
     if run('build.py')==0 and run('engine/kensa.py',t=300)==0:
         run('git','add','-A'); run('git','commit','-m','きょうの分\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'); run('git','push',t=300)
     for d in (R/'runs').glob('*'):

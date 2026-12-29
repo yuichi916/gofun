@@ -5,3 +5,5 @@ data/candidates.json
 data/seen.json
 __pycache__/
 data/
+pending/
+reports/
