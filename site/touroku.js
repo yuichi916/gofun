@@ -18,7 +18,7 @@
     if (v.name) p.set('entry.2142079161', v.name);
     b.disabled = true; m.textContent = '送っています…';
     fetch(URL_, { method: 'POST', mode: 'no-cors', body: p }).then(function () {
-      f.reset(); m.textContent = '受け取りました。AIが順番に遊びます。';
+      f.reset(); m.textContent = '受け取りました。順番に遊んで、ページを作ります。';
     }).catch(function () { m.textContent = '送れませんでした。通信を確かめて、もう一度押してください。'; }).then(function () { b.disabled = false; });
   });
 })();
