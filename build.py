@@ -37,13 +37,16 @@ def detail(g,i=None):
     show=i is not None
     score=f'<h2>点数</h2><div class="jd">'+''.join(f'<div><span class="s">{r["judges"][k]["score"]}</span><p><b>{n}</b><br>{h(r["judges"][k]["comment"])}</p></div>' for k,n in J.items())+f'</div>' if show else ''
     tag=f'<a class="rk" href="{up}index.html">{i}位　<b>{r["total"]}</b>/40</a>' if show else ('<span class="rk">運営者の作品（順位には入れていません）</span>' if g['source']=='own' else '')
-    src=f'作った人 <a href="https://github.com/{h(g["author"])}" rel="noopener">{h(g["author"])}</a>（<a href="https://github.com/{h(g["repo"])}" rel="noopener">公開元</a>・{h(g["license"])}）' if g['source']=='github' else f'作った人 {h(g.get("author") or "登録した方")}'
+    src=f'作った人 <a href="https://github.com/{h(g["author"])}" rel="noopener">{h(g["author"])}</a>（<a href="https://github.com/{h(g["repo"])}" rel="noopener">公開元</a>・{h(g["license"])}）' if g['source']=='github' else f'作った人 {h(g.get("author") or ("@"+g["xid"] if g.get("xid") else "登録した方"))}'
+    if g.get('xid'): src+=f'　<a href="https://x.com/{h(g["xid"])}" rel="nofollow ugc noopener" data-goatcounter-click="x-{g["id"]}">X @{h(g["xid"])}</a>'
+    if g.get('web'): src+=f'　<a href="{h(g["web"])}" rel="nofollow ugc noopener" data-goatcounter-click="web-{g["id"]}">Webサイト</a>'
+    pr=f'<h2>作った人から</h2><p class="story pr pen">{h(g["pr"])}</p>' if g.get('pr') else ''
     from urllib.parse import quote
     share='https://x.com/intent/post?text='+quote(f'「{r["title"]}」{r["praise"]}')+'&url='+quote(f'{BASE}g/{g["id"]}.html')
     like='<h2>これが好きなら</h2><div class="grid">'+''.join(item(x,None,'third','../') for x in near(g))+'</div>' if g.get('traits') and len(TR)>3 else ''
     ld='<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'VideoGame','name':r['title'],'description':r['one_line'],'url':g['url'],'genre':r['genre'],'image':f'{BASE}m/{g["id"]}/og.jpg','gamePlatform':'Web browser','author':{'@type':'Person','name':g.get('author') or ''}},ensure_ascii=False).replace('<','\\u003c')+'</script>'
     page(f'g/{g["id"]}.html',f'{r["title"]}｜{r["one_line"]}｜五分あそび',r['praise'],f'''<div class="hd">{tag}<h1>{h(r["praise"])}</h1><p class="lead"><b>{h(r["title"])}</b>　{h(r["one_line"])}</p></div>
-<div class="ph big">{med}</div><p class="act"><a class="go" href="{h(g["url"])}" rel="noopener" data-goatcounter-click="asobu-{g["id"]}">遊んでみる</a><a class="sub" href="{share}" rel="noopener">Xで教える</a></p><p class="src">{src}　言語 {h(r["languages"].split("（")[0][:30])}</p>
+<div class="ph big">{med}</div><p class="act"><a class="go" href="{h(g["url"])}" rel="noopener" data-goatcounter-click="asobu-{g["id"]}">遊んでみる</a><a class="sub" href="{share}" rel="noopener">Xで教える</a></p><p class="src">{src}　言語 {h(r["languages"].split("（")[0][:30])}</p>{pr}
 <h2>遊んでみた</h2><p class="story">{h(r["story"])}</p>{score}<h2>よかったところ</h2>{good}<h2>こんな人に</h2><p class="story">{h(r["for_whom"])}</p>
 {like}<div class="note">{h(r["date"].replace("-","/"))} に、AIが{mm(r["played"])}遊んで書きました。{h(r["how_far"])}<br>確かめていないこと: {h(r["limits"])}</div>''',f'm/{g["id"]}/og.jpg',ld)
 for i,g in enumerate(rank,1): detail(g,i)

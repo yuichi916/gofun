@@ -3,14 +3,19 @@
 <body><div class="w"><header><a class="logo" href="index.html"><b>五分</b>あそび</a><nav><a href="sagasu.html">1本さがす</a><a href="matome.html">作る人のための集計</a><a href="touroku.html">ゲームを送る</a></nav></header>
 <main><div class="txt"><h1>作ったゲームを、送ってください。</h1>
 <p class="story" style="margin-top:20px">実際に遊んで、紹介ページを作ります。無料です。できた動画と画面は、宣伝に自由に使ってください。</p>
-<form id="f" novalidate><label>ゲームのアドレス<input type="url" name="url" required placeholder="https://" inputmode="url"></label>
-<label>お名前（ページに出ます。空でもかまいません）<input type="text" name="name" maxlength="60" autocomplete="nickname"></label>
-<label>連絡先（ページには出ません。迷った所のメモを受け取りたい方だけ）<input type="text" name="contact" maxlength="120" placeholder="メールか X の @ID"></label>
+<form id="f" novalidate><label>ゲームのアドレス<i>必須</i><input type="url" name="url" required placeholder="https://" inputmode="url"></label>
+<h2>ページに載せるもの</h2><p>どれも任意です。書いた分だけ、紹介ページに出ます。</p>
+<label>お名前<i>任意</i><input type="text" name="name" maxlength="60" autocomplete="nickname"></label>
+<label>X<i>任意</i><input type="text" name="x" maxlength="80" placeholder="@ID" autocapitalize="none" spellcheck="false"></label>
+<label>Webサイト<i>任意</i><input type="url" name="web" maxlength="200" placeholder="https://" inputmode="url"></label>
+<label>作った人からの紹介<i>任意</i><textarea name="pr" rows="5" maxlength="400" placeholder="見てほしい所、作ったきっかけなど"></textarea></label><p class="hint">400字まで。「作った人から」として、あなたの言葉のまま載せます。点数には関係しません。ゲームと関係のない宣伝や、人を傷つける文は載せないことがあります。</p>
+<h2>ページに出ないもの</h2>
+<label>連絡先<i>任意</i><input type="text" name="contact" maxlength="120" placeholder="メールか X の @ID"></label><p class="hint">迷った所のメモを受け取りたい方は書いてください。</p>
 <label class="ck"><input type="checkbox" name="ok"><span>自分が作ったゲームです。AIが遊んだ画面と動画、感想を載せてよいです（トップ10に入ったら点数も）。</span></label>
 <div class="hp" aria-hidden="true"><input type="text" name="site" tabindex="-1" autocomplete="off"></div>
 <p style="margin-top:30px"><button class="go" type="submit">送る</button></p><p id="msg" role="status"></p></form>
 <p>ブラウザでそのまま遊べて、ログインがいらないものに限ります。載せるまでの日数はお約束できません。</p>
-<h2 id="hazusu">掲載を直す・外す</h2><p>作った方からの「外してほしい」には、理由をうかがわずに応じます。<a href="https://yuichi916.github.io/irai.html">連絡の窓口</a>から、作品名を書いて送ってください。</p></div>
+<h2 id="hazusu">掲載を直す・外す</h2><p>作った方からの「外してほしい」には、理由をうかがわずに応じます。<a href="https://yuichi916.github.io/irai.html">連絡の窓口</a>から、作品名を書いて送ってください。Xや紹介文をあとから足したいときも、こちらへ。</p></div>
 <script src="touroku.js" defer></script>
 </main>
 <footer><a href="shikumi.html">このサイトのしくみ（遊んで書いているのはAIです）</a>　<a href="touroku.html#hazusu">掲載を直す・外す</a>　運営 <a href="https://yuichi916.github.io/">Views Engineer</a></footer></div><script data-goatcounter="https://viewsengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

@@ -11,7 +11,7 @@ def run(*a,t=600):
 if LOCK.exists() and time.time()-LOCK.stat().st_mtime<4*3600: sys.exit('ほかの回が動いている')
 LOCK.write_text(''); 
 try:
-    run('engine/touroku.py',t=90); C=R/'data/candidates.json'
+    run('engine/touroku.py',t=900); C=R/'data/candidates.json'
     if not C.exists() or time.time()-C.stat().st_mtime>7*86400: run('engine/collect.py')
     run('engine/pick.py',str(NEW),t=1200); run('engine/batch.py','2',str(MAX),t=3*3600)
     # 3回失敗した作品はあきらめる
