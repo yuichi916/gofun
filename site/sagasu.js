@@ -1,7 +1,8 @@
 // 地図の置き場所（重なったら少しずつ離す）と、気分から3本を選ぶ仕組み。選んだ内容はどこにも送らない
+const _=s=>(window.L||{})[s]||s,RT=document.documentElement.dataset.rt||''
 const map=document.querySelector('.map'),sp=[...document.querySelectorAll('.sp')]
 function lay(){
-  const W=map.clientWidth,H=map.clientHeight,k=sp.length,w=Math.max(30,Math.min(W<600?62:104,Math.sqrt(W*H*.3/k)*1.33)),h=w*.6,x0=w/2+4,y0=h/2+26
+  const W=map.clientWidth,H=map.clientHeight,k=sp.length,w=Math.max(30,Math.min(W<600?62:104,Math.sqrt(W*H*.3/k)*1.33)),h=w*.6,x0=w/2,y0=h/2
   map.style.setProperty('--w',w+'px')
   const P=sp.map(e=>({x:x0+(W-2*x0)*e.dataset.x/100,y:y0+(H-2*y0)*(1-e.dataset.y/100)}))
   for(let n=0;n<300;n++)for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){
@@ -19,7 +20,7 @@ if(gd){
   const G=JSON.parse(gd.textContent),q=document.getElementById('q'),res=document.getElementById('res'),rh=document.getElementById('rh'),more=document.getElementById('more')
   G.forEach(g=>g.r=Math.random())
   const KS=['feel','session','words','hands'],W={feel:4,session:2,words:3,hands:1};let from=0
-  const hit=(g,k,v)=>k=='feel'?g.feel.includes(v):k=='words'?(v!='英語は読みたくない'||g.words!='英語が読めれば'):g[k]==v
+  const hit=(g,k,v)=>k=='feel'?g.feel.includes(v):k=='words'?(v=='読まない'?g.words=='言葉がいらない':v=='読める'?g.words=='言葉がいらない'||g.l:v!='英語は読みたくない'||g.words!='英語が読めれば'):g[k]==v
   const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;return e}
   function go(keep){
     if(!keep)from=0
@@ -28,10 +29,10 @@ if(gd){
     const full=L.filter(x=>x.ok.length==A.length).length
     if(from>=L.length)from=0
     const S=L.slice(from,from+3);res.textContent=''
-    rh.textContent=!A.length?'まずは、この3本':S.every(x=>x.ok.length==A.length)?`ぴったりの${S.length}本`:'近いのは、この'+S.length+'本'
+    rh.textContent=(!A.length?_('まずは、この3本'):S.every(x=>x.ok.length==A.length)?_('ぴったりの{n}本'):_('近いのは、この{n}本')).replace('{n}',S.length)
     for(const {g,ok} of S){
-      const a=el('a','item third');a.href='g/'+g.id+'.html';const ph=el('div','ph'),im=el('img');im.src=`m/${g.id}/${String(g.c).padStart(3,'0')}.webp`;im.alt=g.t+'の画面';im.width=1280;im.height=720;ph.append(im)
-      const c=el('div','cap'),d=el('div');d.append(el('h2','',g.t),el('p','pen',g.p));if(ok.length)d.append(el('p','why','合う所: '+ok.map(([k,v])=>k=='words'?g.words:v).join('、')));c.append(d);a.append(ph,c);res.append(a)}
+      const a=el('a','item');a.href='g/'+g.id+'.html';a.style.cssText=g.s;a.dataset.v=RT+'m/'+g.id+'/v.mp4';const ph=el('div','ph'),im=el('img');im.src=`${RT}m/${g.id}/${String(g.c).padStart(3,'0')}.webp`;im.alt=g.t;im.width=1280;im.height=720;ph.append(im)
+      const c=el('div','cap'),d=el('div');d.append(el('h3','',g.t),el('p','',g.p));if(ok.length)d.append(el('p','why',_('合う所: ')+ok.map(([k,v])=>_(k=='words'?g.words:v)).join(_('、'))));c.append(d);a.append(ph,c);res.append(a)}
     sp.forEach(e=>{const x=L.find(x=>x.g.id==e.dataset.id);e.classList.toggle('off',A.length>0&&x.ok.length<A.length);e.classList.toggle('on',S.includes(x)&&A.length>0)})
     history.replaceState(null,'',A.length?'#'+new URLSearchParams(A):location.pathname)
   }
