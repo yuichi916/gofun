@@ -42,7 +42,7 @@ def main():
         d=parse(b)
         if not d: continue
         i='t-'+hashlib.sha1(d['url'].encode()).hexdigest()[:8]; f=R/f'data/games/{i}.json'
-        if f.exists(): continue
+        if f.exists() or d['url'].rstrip('/') in {json.loads(q.read_text('utf8')).get('url','').rstrip('/') for q in (R/'data/games').glob('*.json')}: continue # 手で名前を付け直した登録も二重に入れない
         if d['pr'] or d['web']:
             try: v=okpr(d)
             except Exception as e: v=dict(pr_ok=False,web_ok=False,why='確認できず '+str(e)[:80])
