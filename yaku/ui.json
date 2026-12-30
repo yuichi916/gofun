@@ -407,12 +407,6 @@
   "ko": "Shoken 첫 화면",
   "zh-hant": "初見 首頁"
  },
- "まだ誰も知らないゲームに、会いにいく。": {
-  "en": "Meet the games nobody knows yet.",
-  "zh": "去遇见还没人知道的游戏。",
-  "ko": "아직 아무도 모르는 게임을 만나러 가요.",
-  "zh-hant": "去遇見還沒人知道的遊戲。"
- },
  "このサイトのしくみ（遊んで書いているのはAIです）": {
   "en": "How this site works (an AI does the playing and writing)",
   "zh": "本站是怎么运作的（试玩和撰文的是AI）",
@@ -1456,5 +1450,65 @@
   "zh": "想找的人",
   "ko": "찾는 사람",
   "zh-hant": "想找的人"
+ },
+ "個人制作ゲームの紹介サイト": {
+  "en": "A showcase for indie-made games",
+  "zh": "个人制作游戏推荐站",
+  "ko": "개인 제작 게임 소개 사이트",
+  "zh-hant": "個人製作遊戲推薦站"
+ },
+ "Xの声": {
+  "en": "Voices on X",
+  "zh": "X 上的声音",
+  "ko": "X의 목소리",
+  "zh-hant": "X 上的聲音"
+ },
+ "この作品の話を、Xで続ける": {
+  "en": "Keep the conversation going on X",
+  "zh": "到 X 上继续聊这款作品",
+  "ko": "이 작품 이야기, X에서 이어가기",
+  "zh-hant": "到 X 上繼續聊這款作品"
+ },
+ "Xに届いた声": {
+  "en": "What people are saying on X",
+  "zh": "来自 X 的声音",
+  "ko": "X에 올라온 목소리",
+  "zh-hant": "來自 X 的聲音"
+ },
+ "Xでほかの声を読む・返信する": {
+  "en": "Read more and reply on X",
+  "zh": "去 X 看更多评论、参与回复",
+  "ko": "X에서 다른 반응 읽고 답글 달기",
+  "zh-hant": "去 X 看更多評論、參與回覆"
+ },
+ "運営している人": {
+  "en": "Who runs this site",
+  "zh": "运营者",
+  "ko": "운영하는 사람",
+  "zh-hant": "運營者"
+ },
+ "「初見」は人の名前ではなく、このサイトの名前です。「しょけん」と読みます。": {
+  "en": "“初見” isn't a person's name. It's the name of this site, and it's read “Shoken.”",
+  "zh": "“初見”不是人名，而是本站的名字，读作“Shoken”。",
+  "ko": "‘初見’은 사람 이름이 아니라 이 사이트의 이름이에요. ‘쇼켄’이라고 읽어요.",
+  "zh-hant": "“初見”不是人名，而是本站的名字，讀作“Shoken”。"
+ },
+ "作って動かしているのは Views Engineer。自分でもゲームや動画を作り、公開しています。": {
+  "en": "Built and run by Views Engineer, who also makes and publishes their own games and videos.",
+  "zh": "本站由 Views Engineer 制作和运营，本人也自己做游戏和视频并公开发布。",
+  "ko": "만들고 운영하는 사람은 Views Engineer예요. 직접 게임과 영상도 만들어 공개하고 있어요.",
+  "zh-hant": "本站由 Views Engineer 製作和運營，本人也自己做遊戲和影片並公開發布。"
+ },
+ "Xで話しかける": {
+  "en": "Say hi on X",
+  "zh": "在 X 上找我聊聊",
+  "ko": "X에서 말 걸기",
+  "zh-hant": "在 X 上找我聊聊"
+ },
+ "Views Engineer のホームページ": {
+  "en": "Views Engineer's website",
+  "zh": "Views Engineer 的主页",
+  "ko": "Views Engineer 홈페이지",
+  "zh-hant": "Views Engineer 的主頁"
  }
 }
