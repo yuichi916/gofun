@@ -215,12 +215,6 @@
   "ko": "확인하지 않은 것: ",
   "zh-hant": "未確認的內容："
  },
- "1本さがす": {
-  "en": "Find me a game",
-  "zh": "帮我找一款",
-  "ko": "게임 하나 찾기",
-  "zh-hant": "幫我找一款"
- },
  "作る人のための集計": {
   "en": "Stats for creators",
   "zh": "面向作者的数据统计",
@@ -551,12 +545,6 @@
   "ko": "좋아할 만한 사람에게 닿지 않아요",
   "zh-hant": "喜歡這類的人，卻看不到它"
  },
- "個人制作のゲームの紹介。作ったのに遊ばれない、を終わらせる": {
-  "en": "Games by solo creators, played and introduced",
-  "zh": "介绍个人制作的游戏，让作品不再无人问津",
-  "ko": "혼자 만든 게임을 소개해요",
-  "zh-hant": "介紹個人製作的遊戲，讓作品不再無人問津"
- },
  "個人で作ったゲームやサービスのアドレスを送ると、見どころ動画と感想のついた紹介ページができ、好みの合う人の前に出ます。無料。": {
   "en": "Send the address of a game or service you made yourself, and you get an intro page with a highlight video and impressions, shown to people with matching tastes. Free.",
   "zh": "把你个人制作的游戏或服务的网址发过来，就能生成一个附带精彩片段视频和感想的介绍页，展示给口味相投的人。免费。",
@@ -568,12 +556,6 @@
   "zh": "TOP 10",
   "ko": "톱 10",
   "zh-hant": "TOP 10"
- },
- "いま載っている{n}本の地図": {
-  "en": "A map of the {n} titles listed now",
-  "zh": "目前收录的{n}部作品地图",
-  "ko": "지금 실린 {n}개 작품 지도",
-  "zh-hant": "目前收錄的{n}部作品地圖"
  },
  "じっくり考える": {
   "en": "Deep thinking",
@@ -604,12 +586,6 @@
   "zh": "按心情找一款",
   "ko": "기분으로 하나 찾기",
   "zh-hant": "按心情找一款"
- },
- "ほかの作品": {
-  "en": "More titles",
-  "zh": "其他作品",
-  "ko": "다른 작품",
-  "zh-hant": "其他作品"
  },
  "次は、あなたの作品を。": {
   "en": "Next up: yours.",
@@ -988,5 +964,497 @@
   "zh": "未署名",
   "ko": "이름 없음",
   "zh-hant": "未署名"
+ },
+ "種類": {
+  "en": "Type",
+  "zh": "类型",
+  "ko": "종류",
+  "zh-hant": "類型"
+ },
+ "アクション": {
+  "en": "Action",
+  "zh": "动作",
+  "ko": "액션",
+  "zh-hant": "動作"
+ },
+ "遊んだ動画と画面、作った人へのリンクつき。": {
+  "en": "With video and screenshots from playing, plus a link to the creator.",
+  "zh": "附游玩视频、截图和作者链接。",
+  "ko": "플레이 영상과 스크린샷, 만든 사람 링크까지 담았어요.",
+  "zh-hant": "附遊玩影片、截圖和作者連結。"
+ },
+ "作品一覧": {
+  "en": "All titles",
+  "zh": "全部作品",
+  "ko": "전체 작품",
+  "zh-hant": "全部作品"
+ },
+ "{x} の紹介と感想": {
+  "en": "{x}: overview and impressions",
+  "zh": "{x}：介绍与感想",
+  "ko": "{x} 소개와 감상",
+  "zh-hant": "{x}：介紹與感想"
+ },
+ "{n}本": {
+  "en": "{n} titles",
+  "zh": "{n}款",
+  "ko": "{n}개",
+  "zh-hant": "{n}款"
+ },
+ "パズル": {
+  "en": "Puzzle",
+  "zh": "益智",
+  "ko": "퍼즐",
+  "zh-hant": "益智"
+ },
+ "物語": {
+  "en": "Story",
+  "zh": "故事",
+  "ko": "스토리",
+  "zh-hant": "故事"
+ },
+ "実験": {
+  "en": "Experimental",
+  "zh": "实验",
+  "ko": "실험",
+  "zh-hant": "實驗"
+ },
+ "作戦": {
+  "en": "Strategy",
+  "zh": "策略",
+  "ko": "전략",
+  "zh-hant": "策略"
+ },
+ "使った動画と画面、作った人へのリンクつき。": {
+  "en": "With video and screenshots from using it, plus a link to the creator.",
+  "zh": "附使用视频、截图和作者链接。",
+  "ko": "사용 영상과 스크린샷, 만든 사람 링크까지 담았어요.",
+  "zh-hant": "附使用影片、截圖和作者連結。"
+ },
+ "{d} に、AIが{m}使って書きました。": {
+  "en": "Written by an AI on {d} after using it for {m}.",
+  "zh": "AI 使用了 {m} 后，于 {d} 写下本文。",
+  "ko": "{d}에 AI가 {m} 동안 써 보고 작성했어요.",
+  "zh-hant": "AI 使用了 {m} 後，於 {d} 寫下本文。"
+ },
+ "使ってみる": {
+  "en": "Try it",
+  "zh": "去试试",
+  "ko": "써 보기",
+  "zh-hant": "去試試"
+ },
+ "便利だった": {
+  "en": "Handy",
+  "zh": "很实用",
+  "ko": "편리했어요",
+  "zh-hant": "很實用"
+ },
+ "また使いたい": {
+  "en": "I'd use it again",
+  "zh": "还想再用",
+  "ko": "또 쓰고 싶어요",
+  "zh-hant": "還想再用"
+ },
+ "使ってみて、どうでしたか": {
+  "en": "How was it for you?",
+  "zh": "用过之后，感觉如何？",
+  "ko": "써 보니 어땠나요?",
+  "zh-hant": "用過之後，感覺如何？"
+ },
+ "使ってみた": {
+  "en": "I tried it",
+  "zh": "上手试了试",
+  "ko": "써 봤어요",
+  "zh-hant": "上手試了試"
+ },
+ "個人制作のブラウザゲームとサービスの紹介": {
+  "en": "Indie browser games and services",
+  "zh": "个人制作的网页游戏与服务推荐",
+  "ko": "개인 제작 브라우저 게임과 서비스 소개",
+  "zh-hant": "個人製作的網頁遊戲與服務推薦"
+ },
+ "あたらしく載った作品": {
+  "en": "New arrivals",
+  "zh": "最新收录",
+  "ko": "새로 올라온 작품",
+  "zh-hant": "最新收錄"
+ },
+ "全部の作品を見る（{n}本）": {
+  "en": "See all titles ({n})",
+  "zh": "查看全部作品（{n}款）",
+  "ko": "전체 작품 보기({n}개)",
+  "zh-hant": "查看全部作品（{n}款）"
+ },
+ "種類でえらぶ": {
+  "en": "Browse by type",
+  "zh": "按类型挑选",
+  "ko": "종류별로 고르기",
+  "zh-hant": "按類型挑選"
+ },
+ "ゲーム以外のサービス": {
+  "en": "Beyond games: services",
+  "zh": "游戏之外的服务",
+  "ko": "게임 말고 서비스도",
+  "zh-hant": "遊戲之外的服務"
+ },
+ "サービス": {
+  "en": "Service",
+  "zh": "服务",
+  "ko": "서비스",
+  "zh-hant": "服務"
+ },
+ "作品一覧。個人制作のブラウザゲームとサービス": {
+  "en": "All titles: indie browser games and services",
+  "zh": "全部作品｜个人制作的网页游戏与服务",
+  "ko": "전체 작품. 개인 제작 브라우저 게임과 서비스",
+  "zh-hant": "全部作品｜個人製作的網頁遊戲與服務"
+ },
+ "個人で作られた、ブラウザで遊べるゲームとサービスの一覧。種類、長さ、言葉でしぼれます。新しく載った順。": {
+  "en": "A list of indie games and services you can use right in your browser. Filter by type, length, or language needs. Newest first.",
+  "zh": "个人制作、打开浏览器就能玩的游戏和服务一览。可按类型、时长和语言要求筛选，按收录时间从新到旧排列。",
+  "ko": "개인이 만든, 브라우저에서 바로 즐기는 게임과 서비스 목록이에요. 종류, 길이, 언어 조건으로 골라 볼 수 있어요. 최근에 올라온 순서예요.",
+  "zh-hant": "個人製作、開啟瀏覽器就能玩的遊戲和服務一覽。可按類型、時長和語言要求篩選，按收錄時間從新到舊排列。"
+ },
+ "題や作った人でさがす": {
+  "en": "Search by title or creator",
+  "zh": "搜索标题或作者",
+  "ko": "제목이나 만든 사람으로 찾기",
+  "zh-hant": "搜尋標題或作者"
+ },
+ "すべて": {
+  "en": "All",
+  "zh": "全部",
+  "ko": "전체",
+  "zh-hant": "全部"
+ },
+ "合う作品がありません。条件を1つ外してください。": {
+  "en": "No matches. Try removing a filter.",
+  "zh": "没有符合条件的作品。请去掉一个条件试试。",
+  "ko": "맞는 작품이 없어요. 조건을 하나 빼 보세요.",
+  "zh-hant": "沒有符合條件的作品。請去掉一個條件試試。"
+ },
+ "ブラウザで遊べる、個人制作のアクションゲーム": {
+  "en": "Indie action games you can play in your browser",
+  "zh": "打开浏览器就能玩的个人制作动作游戏",
+  "ko": "브라우저에서 즐기는 개인 제작 액션 게임",
+  "zh-hant": "打開瀏覽器就能玩的個人製作動作遊戲"
+ },
+ "{n}本を、遊んだ動画と画面つきで紹介。インストールはいりません。": {
+  "en": "{n} games, each with gameplay video and screenshots. No install needed.",
+  "zh": "收录{n}款，附游玩视频和截图。无需安装。",
+  "ko": "{n}개를 플레이 영상, 스크린샷과 함께 소개해요. 설치할 필요 없어요.",
+  "zh-hant": "收錄{n}款，附遊玩影片和截圖。無需安裝。"
+ },
+ "ブラウザで遊べる、個人制作のパズルゲーム": {
+  "en": "Indie puzzle games you can play in your browser",
+  "zh": "打开浏览器就能玩的个人制作益智游戏",
+  "ko": "브라우저에서 즐기는 개인 제작 퍼즐 게임",
+  "zh-hant": "打開瀏覽器就能玩的個人製作益智遊戲"
+ },
+ "ブラウザで遊べる、個人制作ののんびりしたゲーム": {
+  "en": "Laid-back indie games you can play in your browser",
+  "zh": "打开浏览器就能玩的个人制作休闲游戏",
+  "ko": "브라우저에서 즐기는 개인 제작 느긋한 게임",
+  "zh-hant": "打開瀏覽器就能玩的個人製作休閒遊戲"
+ },
+ "ブラウザで遊べる、個人制作の作戦を練るゲーム": {
+  "en": "Indie strategy games you can play in your browser",
+  "zh": "打开浏览器就能玩的个人制作策略游戏",
+  "ko": "브라우저에서 즐기는 개인 제작 전략 게임",
+  "zh-hant": "打開瀏覽器就能玩的個人製作策略遊戲"
+ },
+ "ブラウザで遊べる、個人制作の物語を楽しむゲーム": {
+  "en": "Story-driven indie games you can play in your browser",
+  "zh": "打开浏览器就能玩的个人制作剧情游戏",
+  "ko": "브라우저에서 즐기는 개인 제작 스토리 게임",
+  "zh-hant": "打開瀏覽器就能玩的個人製作劇情遊戲"
+ },
+ "ブラウザで遊べる、個人制作の変わったゲーム": {
+  "en": "Offbeat indie games you can play in your browser",
+  "zh": "打开浏览器就能玩的个人制作创意游戏",
+  "ko": "브라우저에서 즐기는 개인 제작 색다른 게임",
+  "zh-hant": "打開瀏覽器就能玩的個人製作創意遊戲"
+ },
+ "1分くらいで遊べる、個人制作のブラウザゲーム": {
+  "en": "Indie browser games you can play in about a minute",
+  "zh": "1分钟左右就能玩的个人制作网页游戏",
+  "ko": "1분 정도면 즐길 수 있는 개인 제작 브라우저 게임",
+  "zh-hant": "1分鐘左右就能玩的個人製作網頁遊戲"
+ },
+ "文字を読まずに遊べる、個人制作のブラウザゲーム": {
+  "en": "Indie browser games you can play without reading any text",
+  "zh": "不用看文字就能玩的个人制作网页游戏",
+  "ko": "글을 읽지 않고도 즐길 수 있는 개인 제작 브라우저 게임",
+  "zh-hant": "不用看文字就能玩的個人製作網頁遊戲"
+ },
+ "マウスだけで遊べる、個人制作のブラウザゲーム": {
+  "en": "Indie browser games you can play with just a mouse",
+  "zh": "只用鼠标就能玩的个人制作网页游戏",
+  "ko": "마우스만으로 즐길 수 있는 개인 제작 브라우저 게임",
+  "zh-hant": "只用滑鼠就能玩的個人製作網頁遊戲"
+ },
+ "{x} で、AIの記録 {k} に勝ちました。": {
+  "en": "I beat the AI's record ({k}) in {x}.",
+  "zh": "我用{x}赢了AI的纪录{k}。",
+  "ko": "{x}, AI의 기록 {k}에 이겼어요.",
+  "zh-hant": "我用{x}贏了AI的紀錄{k}。"
+ },
+ "AIの記録に挑戦": {
+  "en": "Beat the AI's record",
+  "zh": "挑战AI的纪录",
+  "ko": "AI 기록에 도전",
+  "zh-hant": "挑戰AI的紀錄"
+ },
+ "初めて遊んだAIの記録です。考えるあいだは時計を止めています。": {
+  "en": "These are records an AI set on its first playthrough. The clock stops while it's thinking.",
+  "zh": "这是AI第一次玩时留下的纪录。AI思考的时间不计时。",
+  "ko": "AI가 처음 플레이했을 때의 기록이에요. 생각하는 동안에는 시계를 멈췄어요.",
+  "zh-hant": "這是AI第一次玩時留下的紀錄。AI思考的時間不計時。"
+ },
+ "挑戦の結果": {
+  "en": "Challenge result",
+  "zh": "挑战结果",
+  "ko": "도전 결과",
+  "zh-hant": "挑戰結果"
+ },
+ "勝った": {
+  "en": "I won",
+  "zh": "赢了",
+  "ko": "이겼어요",
+  "zh-hant": "贏了"
+ },
+ "負けた": {
+  "en": "I lost",
+  "zh": "输了",
+  "ko": "졌어요",
+  "zh-hant": "輸了"
+ },
+ "Xで自慢する": {
+  "en": "Brag on X",
+  "zh": "去X上炫耀",
+  "ko": "X에 자랑하기",
+  "zh-hant": "去X上炫耀"
+ },
+ "挑戦": {
+  "en": "Challenge",
+  "zh": "挑战",
+  "ko": "도전",
+  "zh-hant": "挑戰"
+ },
+ "お題": {
+  "en": "Theme",
+  "zh": "主题",
+  "ko": "주제",
+  "zh-hant": "主題"
+ },
+ "おめでとうございます。": {
+  "en": "Congrats!",
+  "zh": "恭喜你！",
+  "ko": "축하해요!",
+  "zh-hant": "恭喜你！"
+ },
+ "おしい。勝てたら、また押しにきてください。": {
+  "en": "So close. Come back and hit the button if you beat it.",
+  "zh": "好可惜。要是赢了，记得再来按一下。",
+  "ko": "아깝네요. 이기면 또 누르러 오세요.",
+  "zh-hant": "好可惜。要是贏了，記得再來按一下。"
+ },
+ "あなたの成績: {n}本に挑戦して、{m}勝": {
+  "en": "Your score: {m} wins in {n} challenges",
+  "zh": "你的战绩：挑战{n}款，赢了{m}次",
+  "ko": "내 성적: {n}개 도전, {m}승",
+  "zh-hant": "你的戰績：挑戰{n}款，贏了{m}次"
+ },
+ "あなたが好きそうな作品": {
+  "en": "Games you might like",
+  "zh": "你可能喜欢的作品",
+  "ko": "좋아할 만한 작품",
+  "zh-hant": "你可能喜歡的作品"
+ },
+ "前に来てから{n}本ふえました。好みに近い順です。": {
+  "en": "{n} new since your last visit. Closest to your taste first.",
+  "zh": "你上次来过之后新增了{n}款，按合你口味的程度排列。",
+  "ko": "지난번 방문 이후 {n}개가 늘었어요. 취향에 가까운 순서예요.",
+  "zh-hant": "你上次來過之後新增了{n}款，按合你口味的程度排列。"
+ },
+ "前に来てから{n}本ふえました。": {
+  "en": "{n} new since your last visit.",
+  "zh": "你上次来过之后新增了{n}款。",
+  "ko": "지난번 방문 이후 {n}개가 늘었어요.",
+  "zh-hant": "你上次來過之後新增了{n}款。"
+ },
+ "スポーツ": {
+  "en": "Sports",
+  "zh": "体育",
+  "ko": "스포츠",
+  "zh-hant": "體育"
+ },
+ "好みは、この端末の中だけで覚えています。": {
+  "en": "Your tastes are saved only on this device.",
+  "zh": "你的喜好只保存在这台设备上。",
+  "ko": "취향은 이 기기 안에만 저장돼요.",
+  "zh-hant": "你的喜好只儲存在這台裝置上。"
+ },
+ "忘れる": {
+  "en": "Forget",
+  "zh": "清除记忆",
+  "ko": "잊기",
+  "zh-hant": "清除記憶"
+ },
+ "きょうの挑戦": {
+  "en": "Today's challenge",
+  "zh": "今日挑战",
+  "ko": "오늘의 도전",
+  "zh-hant": "今日挑戰"
+ },
+ "AIの記録": {
+  "en": "The AI's record",
+  "zh": "AI的纪录",
+  "ko": "AI의 기록",
+  "zh-hant": "AI的紀錄"
+ },
+ "ほかの記録に挑戦する（{n}本）": {
+  "en": "Try other records ({n} games)",
+  "zh": "挑战其他纪录（{n}款）",
+  "ko": "다른 기록에 도전하기 ({n}개)",
+  "zh-hant": "挑戰其他紀錄（{n}款）"
+ },
+ "{n}月": {
+  "en": "Month {n}",
+  "zh": "{n}月",
+  "ko": "{n}월",
+  "zh-hant": "{n}月"
+ },
+ "{m}のお題": {
+  "en": "Theme for {m}",
+  "zh": "{m}的主题",
+  "ko": "{m}의 주제",
+  "zh-hant": "{m}的主題"
+ },
+ "載っている{n}本のうち、まだ{m}本しかない組み合わせです。": {
+  "en": "Only {m} of the {n} games listed have this combo so far.",
+  "zh": "在收录的{n}款作品中，这种组合目前只有{m}款。",
+  "ko": "올라온 {n}개 중에 아직 {m}개밖에 없는 조합이에요.",
+  "zh-hant": "在收錄的{n}款作品中，這種組合目前只有{m}款。"
+ },
+ "お題を見る": {
+  "en": "See the theme",
+  "zh": "查看主题",
+  "ko": "주제 보기",
+  "zh-hant": "查看主題"
+ },
+ "AIの記録に挑戦できるブラウザゲーム": {
+  "en": "Browser games where you can take on an AI's record",
+  "zh": "可以挑战AI纪录的网页游戏",
+  "ko": "AI 기록에 도전할 수 있는 브라우저 게임",
+  "zh-hant": "可以挑戰AI紀錄的網頁遊戲"
+ },
+ "AIが初めて遊んだときの記録に、あなたは勝てるか。個人制作のブラウザゲームで、毎日1本の挑戦。": {
+  "en": "Can you beat the record an AI set on its first playthrough? Indie browser games, with one challenge every day.",
+  "zh": "AI第一次玩时留下的纪录，你能赢过吗？个人制作的网页游戏，每天一款挑战。",
+  "ko": "AI가 처음 플레이했을 때의 기록, 이길 수 있나요? 개인 제작 브라우저 게임으로 매일 하나씩 도전해요.",
+  "zh-hant": "AI第一次玩時留下的紀錄，你能贏過嗎？個人製作的網頁遊戲，每天一款挑戰。"
+ },
+ "AIの記録に、勝てますか。": {
+  "en": "Can you beat the AI's record?",
+  "zh": "你能赢过AI的纪录吗？",
+  "ko": "AI의 기록, 이길 수 있나요?",
+  "zh-hant": "你能贏過AI的紀錄嗎？"
+ },
+ "AIが初めて遊んだときの記録です。きょうの1本は、日本時間の0時に替わります。": {
+  "en": "These are records an AI set on its first playthrough. Today's pick changes at midnight Japan time.",
+  "zh": "这是AI第一次玩时留下的纪录。今日这一款在日本时间0点更换。",
+  "ko": "AI가 처음 플레이했을 때의 기록이에요. 오늘의 게임은 일본 시간 0시에 바뀌어요.",
+  "zh-hant": "這是AI第一次玩時留下的紀錄。今日這一款在日本時間0點更換。"
+ },
+ "全部の記録": {
+  "en": "All records",
+  "zh": "全部纪录",
+  "ko": "전체 기록",
+  "zh-hant": "全部紀錄"
+ },
+ "AIは考えるあいだ、ゲームの時計を止めています。人と同じ条件ではないので、遊びとして楽しんでください。勝ち負けは自己申告です。": {
+  "en": "The AI stops the game clock while it thinks. It's not playing under the same conditions as a person, so just have fun with it. Wins and losses are self-reported.",
+  "zh": "AI思考的时候，会把游戏里的时钟停下。条件和真人并不一样，所以就当个乐子看吧。胜负由玩家自行申报。",
+  "ko": "AI는 생각하는 동안 게임 시계를 멈춰요. 사람과 같은 조건은 아니니 재미로 즐겨 주세요. 승패는 자진 신고예요.",
+  "zh-hant": "AI思考的時候，會把遊戲裡的時鐘停下。條件和真人並不一樣，所以就當個樂子看吧。勝負由玩家自行申報。"
+ },
+ "ゲーム制作のお題と仲間さがし": {
+  "en": "Game dev themes and team-ups",
+  "zh": "游戏制作主题与寻找伙伴",
+  "ko": "게임 제작 주제와 동료 찾기",
+  "zh-hant": "遊戲製作主題與尋找夥伴"
+ },
+ "個人制作のゲームでまだ少ない組み合わせを、毎月ひとつお題にします。締切は月末、参加は無料。いっしょに作る人もさがせます。": {
+  "en": "Each month, we pick one combination that's still rare among indie games and make it the theme. Deadline is the end of the month, and it's free to enter. You can also find people to build with.",
+  "zh": "每个月，我们从个人制作游戏里还很少见的组合中挑一个当主题。月底截稿，免费参加，还能找一起做游戏的人。",
+  "ko": "개인 제작 게임에서 아직 드문 조합을 매달 하나씩 주제로 내요. 마감은 월말, 참가는 무료예요. 함께 만들 사람도 찾을 수 있어요.",
+  "zh-hant": "每個月，我們從個人製作遊戲裡還很少見的組合中挑一個當主題。月底截稿，免費參加，還能找一起做遊戲的人。"
+ },
+ "載っている{n}本を地図に置いたら、ここには{m}本しかありませんでした。あなたの1本で埋めてください。": {
+  "en": "We put all {n} games here on a map, and only {m} landed in this spot. Fill it with yours.",
+  "zh": "把收录的{n}款游戏放到地图上一看，这里只有{m}款。用你的作品把它填上吧。",
+  "ko": "실린 {n}개 작품을 지도에 놓아 보니, 여기에는 {m}개밖에 없었어요. 당신의 작품으로 채워 주세요.",
+  "zh-hant": "把收錄的{n}款遊戲放到地圖上一看，這裡只有{m}款。用你的作品把它填上吧。"
+ },
+ "お題で作って送る": {
+  "en": "Make one on theme and send it in",
+  "zh": "按主题做一款并投稿",
+  "ko": "주제에 맞춰 만들어 보내기",
+  "zh-hant": "按主題做一款並投稿"
+ },
+ "月末までに送ってください。前に作ったものでも、短い試作でも、AIを使ったものでもかまいません。順位はつけません。": {
+  "en": "Send it by the end of the month. Something you made before, a short prototype, or a game made with AI are all fine. No rankings.",
+  "zh": "请在月底前投稿。以前做的作品、很短的试作、用了AI的作品都可以。不排名次。",
+  "ko": "월말까지 보내 주세요. 예전에 만든 것도, 짧은 프로토타입도, AI를 사용한 것도 괜찮아요. 순위는 매기지 않아요.",
+  "zh-hant": "請在月底前投稿。以前做的作品、很短的試作、用了AI的作品都可以。不排名次。"
+ },
+ "お題で届いた作品": {
+  "en": "Games sent in for the theme",
+  "zh": "本次主题收到的作品",
+  "ko": "주제로 도착한 작품",
+  "zh-hant": "本次主題收到的作品"
+ },
+ "まだありません。最初の1本を待っています。": {
+  "en": "Nothing yet. Waiting for the first one.",
+  "zh": "还没有作品。等着第一款到来。",
+  "ko": "아직 없어요. 첫 번째 작품을 기다리고 있어요.",
+  "zh-hant": "還沒有作品。等著第一款到來。"
+ },
+ "いっしょに作る人をさがす": {
+  "en": "Find people to build with",
+  "zh": "寻找一起做游戏的人",
+  "ko": "함께 만들 사람 찾기",
+  "zh-hant": "尋找一起做遊戲的人"
+ },
+ "絵を描く人、曲を作る人、試しに遊んでくれる人。作品を送るときに「さがしている人」を書くと、ここに載ります。": {
+  "en": "Artists, composers, playtesters. Fill in \"Looking for\" when you send in your game, and it'll show up here.",
+  "zh": "画画的、作曲的、愿意试玩的。投稿时填写“想找的人”，就会登在这里。",
+  "ko": "그림 그리는 사람, 곡 만드는 사람, 테스트 플레이를 해 줄 사람. 작품을 보낼 때 '찾는 사람'을 적으면 여기에 실려요.",
+  "zh-hant": "畫畫的、作曲的、願意試玩的。投稿時填寫「想找的人」，就會登在這裡。"
+ },
+ "直して、もう一度遊びました": {
+  "en": "Updated by the creator, then played again",
+  "zh": "作者修改后，又玩了一遍",
+  "ko": "제작자가 고친 뒤 다시 플레이했어요",
+  "zh-hant": "作者修改後，又玩了一遍"
+ },
+ "面白い場面が最初に出るまで、{a}秒から{b}秒になりました。": {
+  "en": "The first fun moment used to take {a} seconds to show up. Now it takes {b}.",
+  "zh": "第一个有趣场面出现的时间，从{a}秒变成了{b}秒。",
+  "ko": "재미있는 장면이 처음 나올 때까지 걸리는 시간이 {a}초에서 {b}초가 됐어요.",
+  "zh-hant": "第一個有趣場面出現的時間，從{a}秒變成了{b}秒。"
+ },
+ "よくなった所": {
+  "en": "What got better",
+  "zh": "变好的地方",
+  "ko": "좋아진 점",
+  "zh-hant": "變好的地方"
+ },
+ "さがしている人": {
+  "en": "Looking for",
+  "zh": "想找的人",
+  "ko": "찾는 사람",
+  "zh-hant": "想找的人"
  }
 }

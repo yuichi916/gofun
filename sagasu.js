@@ -31,7 +31,7 @@ if(gd){
     const S=L.slice(from,from+3);res.textContent=''
     rh.textContent=(!A.length?_('まずは、この3本'):S.every(x=>x.ok.length==A.length)?_('ぴったりの{n}本'):_('近いのは、この{n}本')).replace('{n}',S.length)
     for(const {g,ok} of S){
-      const a=el('a','item');a.href='g/'+g.id+'.html';a.style.cssText=g.s;a.dataset.v=RT+'m/'+g.id+'/v.mp4';const ph=el('div','ph'),im=el('img');im.src=`${RT}m/${g.id}/${String(g.c).padStart(3,'0')}.webp`;im.alt=g.t;im.width=1280;im.height=720;ph.append(im)
+      const a=el('a','item');a.href='g/'+g.id+'.html';a.style.cssText=g.s;a.dataset.v=RT+'m/'+g.id+'/v.mp4';const ph=el('div','ph'),im=el('img');im.src=`${RT}m/${g.id}/t${String(g.c).padStart(3,'0')}.webp`;im.alt='';im.width=640;im.height=360;ph.append(im)
       const c=el('div','cap'),d=el('div');d.append(el('h3','',g.t),el('p','',g.p));if(ok.length)d.append(el('p','why',_('合う所: ')+ok.map(([k,v])=>_(k=='words'?g.words:v)).join(_('、'))));c.append(d);a.append(ph,c);res.append(a)}
     sp.forEach(e=>{const x=L.find(x=>x.g.id==e.dataset.id);e.classList.toggle('off',A.length>0&&x.ok.length<A.length);e.classList.toggle('on',S.includes(x)&&A.length>0)})
     history.replaceState(null,'',A.length?'#'+new URLSearchParams(A):location.pathname)

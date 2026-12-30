@@ -2,13 +2,15 @@
 <p class="story" style="margin-top:20px">ゲームも、サービスも。実際に触って、紹介ページを作ります。無料です。</p>
 <p class="ok"><b>AIを使って作ったものも、すべてOKです。</b>絵、音楽、文章、プログラム、どこに使っていてもかまいません。使ったことで点を下げることもありません。</p>
 <p class="ok"><b>できたページは、自由に転載できます。</b>紹介文も、画面も、動画も。作った方なら、Xでも、ストアの説明文でも、自分のサイトでも使えます。連絡も、出どころを書く必要もありません。</p>
-<form id="f" novalidate><fieldset class="kd"><legend>送るもの</legend><label class="op"><input type="radio" name="kind" value="game" checked><span>ゲーム</span></label><label class="op"><input type="radio" name="kind" value="service"><span>サービス（道具・診断・アプリなど）</span></label></fieldset>
+<form id="f" novalidate><fieldset class="kd"><legend>今回は</legend><label class="op"><input type="radio" name="mou" value="" checked><span>はじめて送る</span></label><label class="op"><input type="radio" name="mou" value="1"><span>直したので、もう一度遊んでほしい</span></label></fieldset><p class="hint" id="mh" hidden>載っている作品のアドレスだけで送れます。前に迷った所がよくなったかを確かめて、ページに載せます。同じ作品は7日に1回までです。</p><fieldset class="kd"><legend>送るもの</legend><label class="op"><input type="radio" name="kind" value="game" checked><span>ゲーム</span></label><label class="op"><input type="radio" name="kind" value="service"><span>サービス（道具・診断・アプリなど）</span></label></fieldset>
 <label>作品のアドレス<i>必須</i><input type="url" name="url" required placeholder="https://" inputmode="url"></label>
 <h2>ページに載せるもの</h2><p>どれも任意です。書いた分だけ、紹介ページに出ます。</p>
 <label>お名前<i>任意</i><input type="text" name="name" maxlength="60" autocomplete="nickname"></label>
 <label>X<i>任意</i><input type="text" name="x" maxlength="80" placeholder="@ID" autocapitalize="none" spellcheck="false"></label>
 <label>Webサイト<i>任意</i><input type="url" name="web" maxlength="200" placeholder="https://" inputmode="url"></label>
 <label>作った人からの紹介<i>任意</i><textarea name="pr" rows="5" maxlength="400" placeholder="見てほしい所、作ったきっかけなど"></textarea></label><p class="hint">400字まで。「作った人から」として、あなたの言葉のまま載せます。点数には関係しません。作品と関係のない宣伝や、人を傷つける文は載せないことがあります。</p>
+<label class="ck" id="odai"><input type="checkbox" name="odai"><span><a href="odai.html">今月のお題</a>の作品として送る</span></label>
+<label>さがしている人<i>任意</i><input type="text" name="seek" maxlength="80" placeholder="絵を描ける人、試しに遊んでくれる人など"></label><p class="hint">お題のページの「いっしょに作る人をさがす」に載ります。やり取りは、上に書いたXかWebサイトで直接お願いします。</p>
 <h2>ページに出ないもの</h2>
 <label>連絡先<i>任意</i><input type="text" name="contact" maxlength="120" placeholder="メールか X の @ID"></label><p class="hint">迷った所のメモを受け取りたい方は書いてください。</p>
 <label class="ck"><input type="checkbox" name="ok"><span>自分が作ったものです。AIが触った画面と動画、感想を載せてよいです（トップ10に入ったら点数も）。</span></label>
