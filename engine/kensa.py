@@ -18,7 +18,7 @@ for p in fix:
     if '/' in p and 'index' not in p:
         t=re.sub(r'五分あそび|しょけん|<(script|style)\b.*?</\1>|<a [^>]*lang="ja".*?</a>|<[^>]+>','',TX[p],flags=re.S); m=re.search('[ぁ-ん]{2,}',t)
         if m: ng.append((p,'日本語が残る',t[max(0,m.start()-10):m.end()+10]))
-if not (S/'og.jpg').exists(): ng.append('og.jpg がない')
+if not (S/'shoken.jpg').exists(): ng.append('shoken.jpg がない')
 if sum(f.stat().st_size for f in S.rglob('*') if f.is_file())>900e6: ng.append('大きさが900MBを超えた。動画の置き場を移す')
 # 画面で見るのは、固定ページを全部と、作品のページを新しい順に（新しい8本は2言語、その先は言語を替えながら1つずつ）
 age=lambda p:max((f.stat().st_mtime for f in (S/'m'/pathlib.Path(p).stem).iterdir() if f.name!='og.jpg'),default=0)

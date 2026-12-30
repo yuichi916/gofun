@@ -61,7 +61,7 @@ JSW=[w for f in('touroku.js','koe.js','sagasu.js') for w in re.findall(r"_\('([^
 FEEL=['すっきりしたい','頭を使いたい','のんびりしたい','点を競いたい','物語や景色にひたりたい']; SES=['1分くらい','5分くらい','じっくり']; WD=['言葉がいらない','日本語で遊べる','英語が読めれば']; HAND=['マウスだけ','キーボードも使う']
 PEN={} # ページごとの、在る言語
 OUT={}
-def page(path,title,desc,body,og='og.jpg',ld='',langs=None):
+def page(path,title,desc,body,og='shoken.jpg',ld='',langs=None):
     d=LANGS[L][2]; deep=path.count('/'); up='../'*deep; rt=up+('../' if d else ''); at=lambda l:BASE+LANGS[l][2]+path.replace('index.html',''); url=at(L); ls=langs or list(LANGS)
     alt=''.join(f'<link rel="alternate" hreflang="{LANGS[l][0]}" href="{at(l)}">' for l in ls)+f'<link rel="alternate" hreflang="x-default" href="{at("ja")}">'
     here=path.split('/')[0]; lk=lambda l,c='':f'<a href="{rt}{LANGS[l][2]}{path}" lang="{LANGS[l][0]}" hreflang="{LANGS[l][0]}">{LANGS[l][1]}</a>'
@@ -163,11 +163,11 @@ for p in S.rglob('*.html'):
 for p,b in OUT.items(): (S/p).parent.mkdir(parents=True,exist_ok=True); (S/p).write_text(b,'utf8')
 (S/'style.css').write_text(CSS,'utf8'); [shutil.copy(R/f,S/f) for f in('touroku.js','sagasu.js','koe.js','ugoki.js')]; (S/'.nojekyll').write_text('')
 (S/'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#101214"/><text x="32" y="49" font-size="48" font-weight="900" font-family="Zen Kaku Gothic New,Yu Gothic,Hiragino Sans,sans-serif" text-anchor="middle" fill="#fff">初</text></svg>','utf8')
-# 共有されたときの絵: 名前と、いま載っている作品の画面
+# 共有されたときの絵（X は画像のアドレスごとに絵を覚える。大きく変えたら名前も変える）: 名前と、いま載っている作品の画面
 if rank:
     im=Image.new('RGB',(1280,720),(16,18,20)); dr=ImageDraw.Draw(im); ft=lambda s:ImageFont.truetype('C:/Windows/Fonts/YuGothB.ttc',s)
     for k,g in enumerate(rank[:6]): im.paste(Image.open(S/'m'/g['id']/f'{g["review"]["cover"]:03d}.webp').convert('RGB').resize((427,240)),(426+k%2*427,k//2*240))
-    dr.rectangle((0,0,425,720),fill=rank[0]['iro'][0]); dr.text((52,250),'初見',font=ft(150),fill=rank[0]['iro'][1]); dr.text((58,436),'まだ誰も知らない\nゲームに、会いにいく。',font=ft(30),fill=rank[0]['iro'][1],spacing=14); im.save(S/'og.jpg',quality=88)
+    dr.rectangle((0,0,425,720),fill=rank[0]['iro'][0]); dr.text((52,250),'初見',font=ft(150),fill=rank[0]['iro'][1]); dr.text((58,436),'まだ誰も知らない\nゲームに、会いにいく。',font=ft(30),fill=rank[0]['iro'][1],spacing=14); im.save(S/'shoken.jpg',quality=88)
 alts={}
 for p in OUT:
     l=next((l for l in LANGS if LANGS[l][2] and p.startswith(LANGS[l][2])),'ja'); alts.setdefault(p[len(LANGS[l][2]):],{})[l]=BASE+p.replace('index.html','')
