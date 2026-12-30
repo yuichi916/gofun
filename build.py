@@ -100,15 +100,8 @@ def sodatsu(g,rt):
     F=[(x['checked'],y) for x in H for y in x['result'] if y['state']=='なくなった' and y['now'].get(L)]; f0=H[-1].get('first'); tr=g.get('traits'); f1=round(g['review']['times'][tr['first_shot']-1]) if tr else None
     d=' → '.join(x.replace('-','/') for x in [*[x['date'] for x in H],g['review']['date']])
     return f'<section class="two"><h2>{t("直して、もう一度遊びました")}</h2><div><p class="n so">{d}</p>'+(f'<p style="margin-top:12px">{t("面白い場面が最初に出るまで、{a}秒から{b}秒になりました。",a=f0,b=f1)}</p>' if f0 and f1 is not None and f1<f0 else '')+(f'<h3 style="margin-top:26px">{t("よくなった所")}</h3><ul class="yo">'+''.join(f'<li>{h(y["now"][L])}</li>' for _,y in F)+'</ul>' if F else '')+'</div></section>'
-# 毎月のお題。作品がいちばん少ない組み合わせを自動で選ぶ（前の2回と同じものは避ける）。25日を過ぎたら次の月へ
 QUAD=['のんびりで、よく考える','いそがしくて、よく考える','のんびりで、考えずに手が動く','いそがしくて、考えずに手が動く']
-qd=lambda x:(0 if x['tempo']<50 else 1)+(0 if x['think']>=50 else 2)
-OP=R/'data/odai.json'; OD=json.loads(OP.read_text('utf8')) if OP.exists() else []; _d=datetime.date.today(); MON=(_d+datetime.timedelta(days=7)).strftime('%Y-%m')
-if not OD or OD[-1]['m']<MON:
-    c=Counter(qd(g['traits']) for g in TR); OD.append(dict(m=MON,q=min((q for q in range(4) if q not in [x['q'] for x in OD[-2:]]),key=lambda q:c[q]),n=len(TR),k=0)); OD[-1]['k']=c[OD[-1]['q']]
-    if not WORDS: OP.write_text(json.dumps(OD,ensure_ascii=False,indent=1),'utf8')
-mon=lambda m:t('{n}月',n=int(m[5:])) if L!='en' else datetime.date.fromisoformat(m+'-01').strftime('%B')
-JSW=[w for f in('touroku.js','koe.js','sagasu.js','hannou.js','itiran.js','chousen.js','konomi.js') for w in re.findall(r"_\('([^']+)'\)",(R/f).read_text('utf8'))]+['前に来てから{n}本ふえました。好みに近い順です。','前に来てから{n}本ふえました。']
+JSW=[w for f in('touroku.js','koe.js','sagasu.js','hannou.js','itiran.js','chousen.js','konomi.js','docchi.js') for w in re.findall(r"_\('([^']+)'\)",(R/f).read_text('utf8'))]+['前に来てから{n}本ふえました。好みに近い順です。','前に来てから{n}本ふえました。']
 FEEL=['すっきりしたい','頭を使いたい','のんびりしたい','点を競いたい','物語や景色にひたりたい']; SES=['1分くらい','5分くらい','じっくり']; WD=['言葉がいらない','日本語で遊べる','英語が読めれば']; HAND=['マウスだけ','キーボードも使う']
 PEN={} # ページごとの、在る言語
 OUT={}; LOC={'ja':'ja_JP','en':'en_US','zh':'zh_CN','zh-hant':'zh_TW','ko':'ko_KR'}
@@ -120,7 +113,7 @@ def page(path,title,desc,body,og='shoken.jpg',ld='',langs=None):
     d=LANGS[L][2]; deep=path.count('/'); up='../'*deep; rt=up+('../' if d else ''); at=lambda l:BASE+LANGS[l][2]+path.replace('index.html',''); url=at(L); ls=langs or list(LANGS)
     alt=''.join(f'<link rel="alternate" hreflang="{LANGS[l][0]}" href="{at(l)}">' for l in ls)+f'<link rel="alternate" hreflang="x-default" href="{at("ja")}">'
     here=path.split('/')[0]; lk=lambda l,c='':f'<a href="{rt}{LANGS[l][2]}{path}" lang="{LANGS[l][0]}" hreflang="{LANGS[l][0]}">{LANGS[l][1]}</a>'
-    nav=''.join(f'<a href="{up}{p}"{" aria-current=page" if p==here else ""}>{x}</a>' for p,x in(('itiran.html',t('作品一覧')),('chousen.html',t('挑戦')),('odai.html',t('お題')),('touroku.html',t('作品を送る'))))
+    nav=''.join(f'<a href="{up}{p}"{" aria-current=page" if p==here else ""}>{x}</a>' for p,x in(('itiran.html',t('作品一覧')),('chousen.html',t('挑戦')),('docchi.html',t('どっち？')),('touroku.html',t('作品を送る'))))
     js=''.join((json.dumps({w:t(w) for w in dict.fromkeys(JSW+FEEL+SES+WD+HAND)},ensure_ascii=False).replace('<','\\u003c'),)) if L!='ja' or WORDS else ''
     # 日本語のページを、ほかの言語の人が開いたときだけ、その言語の案内を1行出す。勝手には移さない
     bar='''<script>(()=>{const n=(navigator.languages||[navigator.language])[0].toLowerCase(),k=/^ja/.test(n)?0:/^zh.*(tw|hk|mo|hant)/.test(n)?'zh-hant':/^zh/.test(n)?'zh':/^ko/.test(n)?'ko':'en',m=%s;if(!k||!m[k])return;const p=document.createElement('p');p.className='kotoba';const a=document.createElement('a');a.href=m[k][0];a.lang=k;a.textContent=m[k][1];p.append(a);document.body.prepend(p)})()</script>'''%json.dumps({l:[rt+LANGS[l][2]+path,x] for l,x in(('en','Read this page in English'),('zh','阅读简体中文版'),('zh-hant','閱讀繁體中文版'),('ko','한국어로 보기')) if l in ls},ensure_ascii=False) if L=='ja' else ''
@@ -131,8 +124,6 @@ def page(path,title,desc,body,og='shoken.jpg',ld='',langs=None):
 <footer><a href="{up}sagasu.html">{t("気分から1本さがす")}</a><a href="{up}matome.html">{t("作る人のための集計")}</a><a href="{up}shikumi.html">{t("このサイトのしくみ（遊んで書いているのはAIです）")}</a><a href="{up}touroku.html#hazusu">{t("掲載を直す・外す")}</a><span>{t("運営")} <a href="{HP()}">Views Engineer</a>（<a href="{XME}" rel="me noopener">X @ViewsEngineer</a>）</span><nav class="ls" aria-label="Language">{"".join(lk(l) for l in ls if l!=L)}</nav></footer><script src="{rt}ugoki.js" defer></script><script data-goatcounter="https://viewsengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
 mm=lambda s:f'{int(s//60)}:{int(s%60):02d}'
 def img(g,n,rt,lazy=True,alt=''): return f'<img src="{rt}m/{g["id"]}/{n:03d}.webp" alt="{h(g["review"]["title"]+(" — "+alt if alt else ""))}" width="1280" height="720"{" loading=lazy" if lazy else ""}>'
-SK=json.loads((R/'yaku/seek.json').read_text('utf8'))
-seek=lambda g:h(g['seek']) if L=='ja' else h(SK[g['seek']][L]) if g['seek'] in SK else f'<span lang="ja">{h(g["seek"])}</span>' # 作った人の文は訳さない。入力欄の例文どおりの言葉だけ訳がある
 gloss=lambda g:f'<span class="g">{h(g["tr"][L]["title_sub"])}</span>' if L!='ja' and g['tr'][L].get('title_sub') and g['tr'][L]['title_sub']!=g['review']['title'] else ''
 vid=lambda g,rt:f' data-v="{rt}m/{g["id"]}/v.mp4"' if g['review']['video'] else ''
 def tile(g,up,rt,i=None,data=False):
@@ -160,8 +151,6 @@ def detail(g,rt):
     if f.get('session'): F.append((t('1回の長さ'),kl(f['session'])))
     if f.get('hands') in HAND: F.append((t('操作'),kl(f['hands'])))
     fact='<dl class="fact">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in F)+'</dl>'
-    if g.get('odai'): F.append((t('お題'),f'<a href="{up}odai.html">{mon(g["odai"])}</a>'))
-    if g.get('seek'): F.append((t('さがしている人'),seek(g)))
     pr=f'<section class="two"><h2>{t("作った人から")}</h2><p class="pr">{h(g["pr"])}</p></section>' if g.get('pr') else ''
     url=f'{BASE}{LANGS[L][2]}g/{g["id"]}.html'; share='https://x.com/intent/post?text='+quote((f'「{r["title"]}」' if L=='ja' else r['title']+' — ')+T(g,'praise'))+'&url='+quote(url)
     like=f'<section><h2>{t("これが好きなら")}</h2><div class="grid">'+''.join(item(x,None,up,rt) for x in near(g))+'</div></section>' if f and len(TR)>3 else ''
@@ -191,10 +180,14 @@ def build():
     nd=js_([dict(id=g['id'],t=g['review']['title'],p=T(g,'one_line'),c=th(g),s=sty(g),v=int(bool(g['review']['video'])),a=int(datetime.datetime.fromisoformat(ADD[g['id']]).timestamp()*1000),**(dict(x=[g['traits']['tempo'],g['traits']['think']],f=g['traits']['feel']) if g.get('traits') else {})) for g in A(NEW)])
     cd=js_([dict(id=g['id'],t=g['review']['title'],c=f'{g["review"]["cover"]:03d}',s=sty(g),v=int(bool(g['review']['video'])),k=KI[g['id']]['value'][L],w=KI[g['id']]['what'][L]) for g in A(CH)])
     def kyou(g,rt): return f'<a class="ichi kyou item" id="kyou" style="{sty(g)}" href="g/{g["id"]}.html#chousen"{vid(g,rt)}><div class="ph">{img(g,g["review"]["cover"],rt)}</div><div class="in"><h3>{h(g["review"]["title"])}</h3><p class="ka">{t("AIの記録")}</p><p class="kv">{h(KI[g["id"]]["value"][L])}</p><p class="kw">{h(KI[g["id"]]["what"][L])}</p></div></a>'
+    can={'en':'英語','zh':'中国語','zh-hant':'中国語','ko':'韓国語'}.get(L,'日本語')
+    dg=[g for g in tr if g['review']['video']]
+    dd=js_([dict(id=g['id'],t=g['review']['title'],p=T(g,'one_line'),c=f'{g["review"]["cover"]:03d}',s=sty(g),x=[g['traits']['tempo'],g['traits']['think']],f=g['traits']['feel'],g=g['review']['genre'],l=int(g['traits']['words']=='言葉がいらない' or can in g['review']['languages']),e=max(1,round(g['review']['times'][g['traits']['first_shot']-1]))) for g in dg])
+    DO=f'<div id="do"><div class="dp"></div><div class="db2"><span class="dt" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="dn">{t("どっちもちがう")}</button></div></div><div id="dr" aria-live="polite" hidden></div><noscript><p><a href="itiran.html">{t("作品一覧")}</a></p></noscript><script id="dd" type="application/json">{dd}</script>'
     # 入口
     vs=[g for g in A(rank) if g['review']['video']]; vs=[g for g in vs if g['id']=='overrush']+[g for g in vs if g['id']!='overrush']; vs=vs[:6]; a=vs[0]
     sd=json.dumps([dict(v=f'{rt}m/{g["id"]}/v.mp4',p=f'{rt}m/{g["id"]}/{g["review"]["cover"]:03d}.webp',u=f'g/{g["id"]}.html',t=g['review']['title'],s=sty(g)) for g in vs],ensure_ascii=False).replace('<','\\u003c')
-    hero=f'''<section class="stage on-c" style="{sty(a)}"><div class="say"><h1>{t("作ったのに<br>遊ばれない、を<br>終わらせる。")}</h1><p>{t("個人で作ったゲームやサービスに、最初の紹介ページを。アドレスを送るだけ、無料です。<b>AIを使って作ったものも、すべてOK。</b>")}</p><p class="act"><a class="go" href="touroku.html">{t("作品を送る")}</a><a class="sub" href="sagasu.html">{t("遊ぶ1本をさがす")}</a></p></div><div class="scr"><video class="on" src="{rt}m/{a["id"]}/v.mp4" poster="{rt}m/{a["id"]}/{a["review"]["cover"]:03d}.webp" muted loop playsinline aria-hidden="true"></video><video muted loop playsinline aria-hidden="true"></video><div class="now"><a href="g/{a["id"]}.html">{h(a["review"]["title"])}</a><button type="button" data-a="{h(t("止める"))}" data-b="{h(t("動かす"))}">{t("止める")}</button></div></div></section><script id="sd" type="application/json">{sd}</script>'''
+    hero=f'''<section class="stage on-c" style="{sty(a)}"><div class="say"><h1>{t("作ったのに<br>遊ばれない、を<br>終わらせる。")}</h1><p>{t("個人で作ったゲームやサービスに、最初の紹介ページを。アドレスを送るだけ、無料です。<b>AIを使って作ったものも、すべてOK。</b>")}</p><p class="act"><a class="go" href="touroku.html">{t("作品を送る")}</a><a class="sub" href="#docchi">{t("遊ぶ1本をさがす")}</a></p></div><div class="scr"><video class="on" src="{rt}m/{a["id"]}/v.mp4" poster="{rt}m/{a["id"]}/{a["review"]["cover"]:03d}.webp" muted loop playsinline aria-hidden="true"></video><video muted loop playsinline aria-hidden="true"></video><div class="now"><a href="g/{a["id"]}.html">{h(a["review"]["title"])}</a><button type="button" data-a="{h(t("止める"))}" data-b="{h(t("動かす"))}">{t("止める")}</button></div></div></section><script id="sd" type="application/json">{sd}</script>'''
     wor=f'<section class="two"><h2>{t("ひとりで作っていると")}</h2><dl class="wor">'+''.join(f'<div><dt>{"「"+x+"」" if L=="ja" else t(x)}</dt><dd>{t(y)}</dd></div>' for x,y in WORRY)+'</dl></section>'
     [t(x) for x,_ in WORRY]
     r1=A(rank)[0]; ichi=f'<a class="ichi item" style="{sty(r1)}" href="g/{r1["id"]}.html"{vid(r1,rt)}><div class="ph">{img(r1,r1["review"]["cover"],rt)}</div><div class="in"><span class="n">{NO[r1["id"]]}</span><h3>{h(r1["review"]["title"])}{gloss(r1)}</h3><p>{h(T(r1,"praise"))}</p><span class="pt"><b class="n">{r1["review"]["total"]}</b>/40</span></div></a>'
@@ -203,13 +196,12 @@ def build():
     xs=[xk(k,f'　<a href="g/{k["id"]}.html">{h(names[k["id"]])}</a>' if k['id'] in names else '') for k in XK][:6]
     XV=f'<section><h2>{t("Xに届いた声")}</h2><div class="vo">{"".join(xs)}</div><p class="act"><a class="sub" href="{KOKUCHI}" rel="noopener">{t("Xでほかの声を読む・返信する")}</a></p></section>' if xs else ''
     UN=f'<section class="two un" id="unei"><h2>{t("運営している人")}</h2><div><p class="odt">Views Engineer</p><p style="margin-top:14px">{t("「初見」は人の名前ではなく、このサイトの名前です。「しょけん」と読みます。")}<br>{t("作って動かしているのは Views Engineer。自分でもゲームや動画を作り、公開しています。")}</p><p class="act"><a class="go" href="{XME}" rel="me noopener">{t("Xで話しかける")}　@ViewsEngineer</a><a class="sub" href="{HP()}" rel="me">{t("Views Engineer のホームページ")}</a></p></div></section>'
-    page('index.html',f'{SITE[L]}{"（しょけん）" if L=="ja" else ""}｜{t("個人制作のブラウザゲームとサービスの紹介")}',t('個人で作ったゲームやサービスのアドレスを送ると、見どころ動画と感想のついた紹介ページができ、好みの合う人の前に出ます。無料。'),hero+'<div class="w">'+f'<section><h2 id="nh">{t("あたらしく載った作品")}</h2>'+wall(A(NEW)[:8],'',rt,'eight')+f'<p class="hint" id="nw" hidden>{t("好みは、この端末の中だけで覚えています。")} <button type="button" class="lk">{t("忘れる")}</button></p><p class="act"><a class="go" href="itiran.html">{t("全部の作品を見る（{n}本）",n=len(A(ALL)))}</a><a class="sub" href="sagasu.html">{t("気分から1本さがす")}</a></p></section>'
+    page('index.html',f'{SITE[L]}{"（しょけん）" if L=="ja" else ""}｜{t("個人制作のブラウザゲームとサービスの紹介")}',t('個人で作ったゲームやサービスのアドレスを送ると、見どころ動画と感想のついた紹介ページができ、好みの合う人の前に出ます。無料。'),hero+'<div class="w">'+f'<section class="dw" id="docchi"><h2>{t("どっちを遊びたい？")}</h2>{DO}</section>'+f'<section><h2 id="nh">{t("あたらしく載った作品")}</h2>'+wall(A(NEW)[:8],'',rt,'eight')+f'<p class="hint" id="nw" hidden>{t("好みは、この端末の中だけで覚えています。")} <button type="button" class="lk">{t("忘れる")}</button></p><p class="act"><a class="go" href="itiran.html">{t("全部の作品を見る（{n}本）",n=len(A(ALL)))}</a><a class="sub" href="sagasu.html">{t("気分から1本さがす")}</a></p></section>'
       +(sec(t('きょうの挑戦'),kyou(A(CH)[0],rt)+f'<p class="act"><a class="sub" href="chousen.html">{t("ほかの記録に挑戦する（{n}本）",n=len(A(CH)))}</a></p>') if A(CH) else '')
       +wor+sec(t('トップ10'),ichi+f'<div class="grid ten">'+''.join(item(g,NO[g['id']],'',rt) for g in A(rank)[1:])+'</div>')
       +f'<section><h2>{t("種類でえらぶ")}</h2>'+''.join(f'<div class="tana"><h3><a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a></h3>{wall([g for g in A(gs) if g not in NEW[:8]][:4],"",rt,"row")}</div>' for a,b,_,gs in KIND[:5] if A(gs))+f'<p class="also">'+''.join(f'<a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a>' for a,b,_,gs in KIND[5:] if A(gs))+'</p></section>'
-      +f'<section class="two od"><h2>{t("{m}のお題",m=mon(OD[-1]["m"]))}</h2><div><p class="odt">{t(QUAD[OD[-1]["q"]])}</p><p style="margin-top:14px">{t("載っている{n}本のうち、まだ{m}本しかない組み合わせです。",n=OD[-1]["n"],m=OD[-1]["k"])}</p><p class="act"><a class="sub" href="odai.html">{t("お題を見る")}</a></p></div></section>'
       +(sec(t('ゲーム以外のサービス'),wall(A(SV)[:4],'',rt,'row')) if A(SV) else '')+(sec(t('遊んだ人の感想'),f'<div class="vo">{"".join(vo)}</div>') if vo else '')+XV
-      +f'</div><section class="call"><p>{t("次は、あなたの作品を。")}</p><a class="go" href="touroku.html">{t("作品を送る")}</a></section><div class="w">'+UN+(sec(t('運営者が作ったゲーム'),wall(A(own),'',rt,'row')) if A(own) else '')+f'</div><script id="nd" type="application/json">{nd}</script><script id="cd" type="application/json">{cd}</script><script src="{rt}konomi.js" defer></script><script src="{rt}chousen.js" defer></script>',
+      +f'</div><section class="call"><p>{t("次は、あなたの作品を。")}</p><a class="go" href="touroku.html">{t("作品を送る")}</a></section><div class="w">'+UN+(sec(t('運営者が作ったゲーム'),wall(A(own),'',rt,'row')) if A(own) else '')+f'</div><script id="nd" type="application/json">{nd}</script><script id="cd" type="application/json">{cd}</script><script src="{rt}konomi.js" defer></script><script src="{rt}chousen.js" defer></script><script src="{rt}docchi.js" defer></script>',
       ld=LD({'@type':'WebSite','name':SITE[L],'url':U(''),'inLanguage':LANGS[L][0],'publisher':{'@type':'Person','name':'Views Engineer','url':HP(),'sameAs':[XME]}},lst(A(NEW)[:8])))
     # 全部の作品。しぼり込みは itiran.js。動かなくても全部の作品へのリンクが並ぶ
     allw=A(NEW)+A(own); ct=Counter(g['review']['genre'] if g.get('kind')!='service' else 'サービス' for g in allw)
@@ -220,14 +212,8 @@ def build():
     if A(CH) or WORDS:
         rows=''.join(f'<a class="tile item" style="{sty(g)}" href="g/{g["id"]}.html#chousen"{vid(g,rt)}><div class="ph"><img src="{rt}m/{g["id"]}/{th(g)}.webp" alt="" width="640" height="360" loading="lazy"><span class="n ks" data-id="{g["id"]}" hidden></span></div><div class="tc"><h3>{h(g["review"]["title"])}</h3><p class="kv2">{h(KI[g["id"]]["value"][L])}</p><p>{h(KI[g["id"]]["what"][L])}</p></div></a>' for g in A(CH))
         page('chousen.html',f'{t("AIの記録に挑戦できるブラウザゲーム")}｜{SITE[L]}',t('AIが初めて遊んだときの記録に、あなたは勝てるか。個人制作のブラウザゲームで、毎日1本の挑戦。'),f'''<div class="w"><div class="hd"><h1>{t("AIの記録に、勝てますか。")}</h1><p class="lead">{t("AIが初めて遊んだときの記録です。きょうの1本は、日本時間の0時に替わります。")}</p><p id="seiseki" class="lead" hidden></p></div>{kyou(A(CH)[0],rt) if A(CH) else ''}<section style="margin-top:60px"><h2>{t("全部の記録")}</h2><div class="wall all">{rows}</div></section><div class="note"><p>{t("AIは考えるあいだ、ゲームの時計を止めています。人と同じ条件ではないので、遊びとして楽しんでください。勝ち負けは自己申告です。")}</p></div></div><script id="cd" type="application/json">{cd}</script><script src="{rt}chousen.js" defer></script>''',ld=LD(crumb((SITE[L],''),(t('挑戦'),'chousen.html')),lst(A(CH))))
-    # 毎月のお題と仲間さがし
-    o=OD[-1]; en=lambda m:[g for g in A(NEW) if g.get('odai')==m]; sk=[g for g in A(NEW) if g.get('seek')]
-    def who(g): return f'<div><dt><a href="g/{g["id"]}.html" lang="ja">{h(g["review"]["title"])}</a>{gloss(g)}</dt><dd>{seek(g)}<br><span lang="ja">{h(g.get("author") or "")}</span> '+(f'<a href="https://x.com/{h(g["xid"])}" rel="nofollow ugc noopener">@{h(g["xid"])}</a>' if g.get('xid') else f'<a href="{h(g["web"])}" rel="nofollow ugc noopener">{t("Webサイト")}</a>' if g.get('web') else '')+'</dd></div>'
-    old=''.join(sec(t('{m}のお題',m=mon(x['m']))+'　'+t(QUAD[x['q']]),wall(en(x['m']),'',rt,'row')) for x in OD[-2:-14:-1] if en(x['m']))
-    page('odai.html',f'{t("ゲーム制作のお題と仲間さがし")}｜{SITE[L]}',t('個人制作のゲームでまだ少ない組み合わせを、毎月ひとつお題にします。締切は月末、参加は無料。いっしょに作る人もさがせます。'),f'''<div class="w"><div class="hd"><p class="lead" style="margin:0 0 10px">{t("{m}のお題",m=mon(o["m"]))}</p><h1>{t(QUAD[o["q"]])}</h1><p class="lead">{t("載っている{n}本を地図に置いたら、ここには{m}本しかありませんでした。あなたの1本で埋めてください。",n=o["n"],m=o["k"])}</p><p class="act"><a class="go" href="touroku.html#odai">{t("お題で作って送る")}</a></p><p class="hint" style="margin-top:22px">{t("月末までに送ってください。前に作ったものでも、短い試作でも、AIを使ったものでもかまいません。順位はつけません。")}</p></div>
-<section style="margin-top:0"><h2>{t("地図で見る")}</h2>{spots(tr,rt)}</section>
-<section><h2>{t("お題で届いた作品")}</h2>{wall(en(o["m"]),"",rt) if en(o["m"]) else f'<p>{t("まだありません。最初の1本を待っています。")}</p>'}</section>{old}
-<section class="two"><h2>{t("いっしょに作る人をさがす")}</h2><div>{'<dl class="wor">'+"".join(who(g) for g in sk)+'</dl>' if sk else f'<p>{t("絵を描く人、曲を作る人、試しに遊んでくれる人。作品を送るときに「さがしている人」を書くと、ここに載ります。")}</p><p class="act"><a class="sub" href="touroku.html">{t("作品を送る")}</a></p>'}</div></section></div><script src="{rt}sagasu.js" defer></script>''',ld=LD(crumb((SITE[L],''),(t('お題'),'odai.html'))))
+    # どっちを遊びたい？ 選んだ3本から、好みに近い3本を出す（docchi.js）
+    page('docchi.html',f'{t("どっちを遊びたい？ 3回えらぶと合うゲームが見つかる")}｜{SITE[L]}',t('動いている2本から、やりたいほうを押すだけ。3回で、好みに近い個人制作のブラウザゲームが3本見つかります。'),f'''<div class="w dw"><h1>{t("どっちを遊びたい？")}</h1>{DO}<p class="src">{t("{n}本を同じ条件で遊んだ記録から、いそがしさ、考える深さ、気分の近いものを選んでいます。選んだ内容はどこにも送りません。",n=len(dg))}</p></div><script src="{rt}docchi.js" defer></script>''',ld=LD(crumb((SITE[L],''),(t('どっちを遊びたい？'),'docchi.html'))))
     # 種類ごとのページ
     for a,b,c,gs in KIND:
         gs=A(gs)
@@ -239,7 +225,6 @@ def build():
     w2=[('読まない',t('文字を読まずに遊びたい')),('読める',{'en':t('英語で遊べればいい'),'zh':t('中国語で遊べればいい'),'zh-hant':t('中国語で遊べればいい'),'ko':t('韓国語で遊べればいい')}.get(L,''))]
     [t(x) for x in('英語で遊べればいい','中国語で遊べればいい','韓国語で遊べればいい')] if WORDS else 0
     Q=[('feel',t('どんな気分'),[(x,t(x)) for x in FEEL]),('session',t('あそぶ時間'),[(x,t(x)) for x in SES]),('words',t('ことば'),words or w2),('hands',t('操作'),[('マウスだけ',t('マウスだけ'))])]
-    can={'en':'英語','zh':'中国語','zh-hant':'中国語','ko':'韓国語'}.get(L,'日本語')
     data=json.dumps([dict(id=g['id'],t=g['review']['title'],p=T(g,'praise'),c=g['review']['cover'],s=sty(g),l=can in g['review']['languages'],**{k:g['traits'][k] for k in('feel','session','words','hands')}) for g in tr],ensure_ascii=False).replace('<','\\u003c')
     op=lambda k,v,x,c='':f'<label class="op"><input type="radio" name="{k}" value="{v}"{c}><span>{x}</span></label>'
     page('sagasu.html',f'{t("気分から1本さがす")}｜{SITE[L]}',t('気分と時間を選ぶと、個人制作のゲームから合う3本を出します。人気や順位は使いません。'),f'''<div class="w"><div class="hd"><h1>{t("いま、どんな気分ですか。")}</h1><p class="lead">{t("個人で作られた{n}本から、合う3本を出します。",n=len(tr))}</p></div><form id="q">{"".join(f'<fieldset><legend>{l}</legend><div class="ops">'+op(k,'',t('どれでも'),' checked')+"".join(op(k,v,x) for v,x in O)+'</div></fieldset>' for k,l,O in Q)}</form>
@@ -252,7 +237,7 @@ def build():
     quad=Counter({k:0 for k in('のんびりで、よく考える','いそがしくて、よく考える','のんびりで、考えずに手が動く','いそがしくて、考えずに手が動く')})
     for g in TR: quad[('のんびりで、' if g['traits']['tempo']<50 else 'いそがしくて、')+('よく考える' if g['traits']['think']>=50 else '考えずに手が動く')]+=1
     [t(k) for k in quad]; gap=min(quad,key=quad.get); B=[('10秒まで',0,10),('30秒まで',10,30),('1分まで',30,60),('2分まで',60,120),('それより後',120,1e9)]
-    if WORDS: [t(x) for x in(*QUAD,'{n}月','直して、もう一度遊びました','面白い場面が最初に出るまで、{a}秒から{b}秒になりました。','よくなった所','お題','さがしている人')]; [t(x) for x in('説明が足りない','次に何をするか分からない','画面が見切れる・ふさがる','文字や印が見えにくい','操作が思いどおりにいかない','進みがゆっくり','難しさの加減','言葉の壁','動きや表示の不具合')]
+    if WORDS: [t(x) for x in(*QUAD,'直して、もう一度遊びました','面白い場面が最初に出るまで、{a}秒から{b}秒になりました。','よくなった所')]; [t(x) for x in('説明が足りない','次に何をするか分からない','画面が見切れる・ふさがる','文字や印が見えにくい','操作が思いどおりにいかない','進みがゆっくり','難しさの加減','言葉の壁','動きや表示の不具合')]
     only=lambda k,O:{o:sum(g['traits'][k]==o for g in TR) for o in O}
     page('matome.html',f'{t("作る人のための集計")}｜{SITE[L]}',t('個人制作のゲーム{n}本を同じ条件で遊んで集めた、つまずいた所と、面白くなるまでの時間。',n=n),f'''<div class="w"><div class="hd"><h1>{t("みんな、どこで<br>つまずかれているのか。")}</h1><p class="lead">{t("載っている{n}本を、同じ5分・同じ画面の大きさで初めて遊んだ記録です。作品名は出していません。",n=n)}</p></div>
 <div class="two"><h2>{t("迷った所があった作品の数")}</h2>{bars(dict(sorted(((k,v) for k,v in kc.items() if k!='そのほか'),key=lambda x:-x[1])))}</div>
@@ -269,7 +254,9 @@ if MISS: sys.exit(f'訳の無い言葉がある。python build.py --words → py
 for p in S.rglob('*.html'):
     if p.relative_to(S).as_posix() not in OUT: p.unlink()
 for p,b in OUT.items(): (S/p).parent.mkdir(parents=True,exist_ok=True); (S/p).write_text(b,'utf8')
-(S/'style.css').write_text(CSS,'utf8'); [shutil.copy(R/f,S/f) for f in('touroku.js','sagasu.js','koe.js','hannou.js','ugoki.js','itiran.js','chousen.js','konomi.js')]; (S/'.nojekyll').write_text('')
+# お題のページはやめた。前のアドレスで来た人を移す
+for d in LANGS.values(): (S/d[2]/'odai.html').write_text('<!doctype html><meta charset="utf-8"><title>初見</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=docchi.html"><a href="docchi.html">docchi.html</a>','utf8')
+(S/'style.css').write_text(CSS,'utf8'); [shutil.copy(R/f,S/f) for f in('touroku.js','sagasu.js','koe.js','hannou.js','ugoki.js','itiran.js','chousen.js','konomi.js','docchi.js')]; (S/'.nojekyll').write_text('')
 (S/'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#101214"/><text x="32" y="49" font-size="48" font-weight="900" font-family="Zen Kaku Gothic New,Yu Gothic,Hiragino Sans,sans-serif" text-anchor="middle" fill="#fff">初</text></svg>','utf8')
 # 共有されたときの絵（X は画像のアドレスごとに絵を覚える。大きく変えたら名前も変える）: 名前と、いま載っている作品の画面
 if rank:

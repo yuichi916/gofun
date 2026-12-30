@@ -1510,5 +1510,71 @@
   "zh": "Views Engineer 的主页",
   "ko": "Views Engineer 홈페이지",
   "zh-hant": "Views Engineer 的主頁"
+ },
+ "どっち？": {
+  "en": "This or that?",
+  "zh": "选哪个？",
+  "ko": "어느 쪽?",
+  "zh-hant": "選哪個？"
+ },
+ "最初の見せ場まで{n}秒": {
+  "en": "{n} sec to the first highlight",
+  "zh": "{n}秒后迎来第一个看点",
+  "ko": "첫 볼거리까지 {n}초",
+  "zh-hant": "{n}秒後迎來第一個看點"
+ },
+ "選んだ3本: ": {
+  "en": "Your 3 picks: ",
+  "zh": "你选的3款：",
+  "ko": "고른 3편: ",
+  "zh-hant": "你選的3款："
+ },
+ "もう一度えらぶ": {
+  "en": "Pick again",
+  "zh": "再选一次",
+  "ko": "다시 고르기",
+  "zh-hant": "再選一次"
+ },
+ "どっちもちがう": {
+  "en": "Neither",
+  "zh": "都不是",
+  "ko": "둘 다 아니에요",
+  "zh-hant": "都不是"
+ },
+ "どっちを遊びたい？": {
+  "en": "Which would you play?",
+  "zh": "你想玩哪个？",
+  "ko": "어느 쪽을 하고 싶나요?",
+  "zh-hant": "你想玩哪個？"
+ },
+ "どっちを遊びたい？ 3回えらぶと合うゲームが見つかる": {
+  "en": "Which would you play? Pick 3 times to find your game",
+  "zh": "你想玩哪个？选3次，找到适合你的游戏",
+  "ko": "어느 쪽을 하고 싶나요? 3번 고르면 맞는 게임을 찾아요",
+  "zh-hant": "你想玩哪個？選3次，找到適合你的遊戲"
+ },
+ "動いている2本から、やりたいほうを押すだけ。3回で、好みに近い個人制作のブラウザゲームが3本見つかります。": {
+  "en": "Two games are playing. Tap the one you'd rather play. After 3 picks, you get 3 indie browser games close to your taste.",
+  "zh": "从两段游戏画面中，点你更想玩的那个。选3次，就能找到3款合你口味的个人制作网页游戏。",
+  "ko": "움직이는 두 게임 중 하고 싶은 쪽을 누르기만 하세요. 3번이면 취향에 가까운 개인 제작 브라우저 게임 3편을 찾아 드려요.",
+  "zh-hant": "從兩段遊戲畫面中，點你更想玩的那個。選3次，就能找到3款合你口味的個人製作網頁遊戲。"
+ },
+ "{n}本を同じ条件で遊んだ記録から、いそがしさ、考える深さ、気分の近いものを選んでいます。選んだ内容はどこにも送りません。": {
+  "en": "Picked from play records of {n} games, all played under the same conditions, by how close they are in pace, depth of thinking and mood. Your choices are never sent anywhere.",
+  "zh": "我们在相同条件下玩了{n}款游戏，并根据节奏、思考深度和心情的接近程度来挑选。你的选择不会发送到任何地方。",
+  "ko": "{n}편을 같은 조건으로 플레이한 기록에서 속도감, 생각의 깊이, 기분이 가까운 게임을 고릅니다. 고른 내용은 어디에도 보내지 않아요.",
+  "zh-hant": "我們在相同條件下玩了{n}款遊戲，並根據節奏、思考深度和心情的接近程度來挑選。你的選擇不會傳送到任何地方。"
+ },
+ "この3本が合いそうです": {
+  "en": "These 3 look right for you",
+  "zh": "这3款应该适合你",
+  "ko": "이 3편이 잘 맞을 것 같아요",
+  "zh-hant": "這3款應該適合你"
+ },
+ "「{t}」を選んだあなたに": {
+  "en": "Because you picked “{t}”",
+  "zh": "因为你选了“{t}”",
+  "ko": "‘{t}’을(를) 고른 당신에게",
+  "zh-hant": "因為你選了「{t}」"
  }
 }
