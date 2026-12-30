@@ -24,7 +24,7 @@ def t(s,**k):
 TOP=10 # 順位と点を出すのは上位だけ。ほかは点を出さずに全部載せる
 J=dict(again='またやりたいか',fresh='ほかにない所',look='見た目と仕上がり',easy='入りやすさ')
 CSS=(R/'style.css').read_text('utf8')
-from suii import suii # 載っている作品の数の推移（トップ）
+from suii import suii,shinchaku # 載っている作品の数の推移（トップ）
 G=[json.loads(p.read_text('utf8')) for p in sorted((R/'data/games').glob('*.json'))]
 WAIT={g['id'] for g in G if not g.get('review')} # いま遊んでいる途中の作品。画像を消さない
 G=[g for g in G if g.get('review') and g['review']['ok_to_publish'] and g['review']['real_play']!='遊べなかった' and not g.get('hidden')]
@@ -193,7 +193,6 @@ def build():
     wor=f'<section class="two"><h2>{t("ひとりで作っていると")}</h2><dl class="wor">'+''.join(f'<div><dt>{"「"+x+"」" if L=="ja" else t(x)}</dt><dd>{t(y)}</dd></div>' for x,y in WORRY)+'</dl></section>'
     [t(x) for x,_ in WORRY]
     r1=A(rank)[0]; ichi=f'<a class="ichi item" style="{sty(r1)}" href="g/{r1["id"]}.html"{vid(r1,rt)}><div class="ph">{img(r1,r1["review"]["cover"],rt)}</div><div class="in"><span class="n">{NO[r1["id"]]}</span><h3>{h(r1["review"]["title"])}{gloss(r1)}</h3><p>{h(T(r1,"praise"))}</p><span class="pt"><b class="n">{r1["review"]["total"]}</b>/40</span></div></a>'
-    vo=[f'<blockquote><p>{h(k["text"])}</p><cite>{t("運営者") if k["owner"] else h(k["name"] or t("名前なし"))}　<a href="g/{k["id"]}.html">{h(names[k["id"]])}</a></cite></blockquote>' for k in KOE if k['id'] in names][:4]
     sec=lambda ti,b:f'<section><h2>{ti}</h2>{b}</section>'; grid=lambda gs,c='':f'<div class="grid {c}">'+''.join(item(g,NO.get(g['id']),'',rt) for g in gs)+'</div>'
     xs=[xk(k,f'　<a href="g/{k["id"]}.html">{h(names[k["id"]])}</a>' if k['id'] in names else '') for k in XK][:6]
     XV=f'<section><h2>{t("Xに届いた声")}</h2><div class="vo">{"".join(xs)}</div><p class="act"><a class="sub" href="{KOKUCHI}" rel="noopener">{t("Xでほかの声を読む・返信する")}</a></p></section>' if xs else ''
@@ -203,7 +202,7 @@ def build():
       +wor+sec(t('トップ10'),ichi+f'<div class="grid ten">'+''.join(item(g,NO[g['id']],'',rt) for g in A(rank)[1:])+'</div>')
       +f'<section class="dw" id="docchi"><h2>{t("どっちを遊びたい？")}</h2>{DO}</section>'
       +f'<section><h2>{t("種類でえらぶ")}</h2>'+''.join(f'<div class="tana"><h3><a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a></h3>{wall([g for g in A(gs) if g not in NEW[:8]][:4],"",rt,"row")}</div>' for a,b,_,gs in KIND[:5] if A(gs))+f'<p class="also">'+''.join(f'<a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a>' for a,b,_,gs in KIND[5:] if A(gs))+'</p></section>'
-      +(sec(t('ゲーム以外のサービス'),wall(A(SV)[:4],'',rt,'row')) if A(SV) else '')+(sec(t('遊んだ人の感想'),f'<div class="vo">{"".join(vo)}</div>') if vo else '')+XV+suii(ALL,ADD,t,L)
+      +(sec(t('ゲーム以外のサービス'),wall(A(SV)[:4],'',rt,'row')) if A(SV) else '')+shinchaku(A(NEW)[:10],ADD,t,L,lambda g:g['review']['title'],lambda g:T(g,'one_line'))+XV+suii(ALL,ADD,t,L)
       +f'</div><section class="call"><p>{t("次は、あなたの作品を。")}</p><a class="go" href="touroku.html">{t("作品を送る")}</a></section><div class="w">'+UN+(sec(t('運営者が作ったゲーム'),wall(A(own),'',rt,'row')) if A(own) else '')+f'</div><script id="nd" type="application/json">{nd}</script><script id="cd" type="application/json">{cd}</script><script src="{rt}konomi.js" defer></script><script src="{rt}chousen.js" defer></script><script src="{rt}docchi.js" defer></script>',
       ld=LD({'@type':'WebSite','name':SITE[L],'url':U(''),'inLanguage':LANGS[L][0],'publisher':{'@type':'Person','name':'Views Engineer','url':HP(),'sameAs':[XME]}},lst(A(NEW)[:8])))
     # 全部の作品。しぼり込みは itiran.js。動かなくても全部の作品へのリンクが並ぶ
