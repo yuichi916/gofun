@@ -1618,5 +1618,65 @@
   "zh": "{d}从{a}部作品开始，现在有{b}部。",
   "ko": "{d}에 {a}개로 시작해, 지금은 {b}개.",
   "zh-hant": "{d}從{a}件作品開始，現在有{b}件。"
+ },
+ "みんなのランキング": {
+  "en": "Players' ranking",
+  "zh": "玩家排行榜",
+  "ko": "모두의 랭킹",
+  "zh-hant": "玩家排行榜"
+ },
+ "順位の決まりを見る": {
+  "en": "How it's ranked",
+  "zh": "查看排名规则",
+  "ko": "순위 기준 보기",
+  "zh-hant": "查看排名規則"
+ },
+ "遊んだ人が押した反応の数だけで決まる、個人制作のブラウザゲームとサービスのランキング。": {
+  "en": "A ranking of indie browser games and services, decided only by reactions from people who played.",
+  "zh": "只由玩过的人点按的反应数决定的独立网页游戏与服务排行榜。",
+  "ko": "플레이한 사람이 누른 반응 수로만 정해지는, 개인 제작 브라우저 게임과 서비스 랭킹.",
+  "zh-hant": "只由玩過的人點按的反應數決定的獨立網頁遊戲與服務排行榜。"
+ },
+ "遊んだ人が押した反応の数だけで決まります。AIの点は入っていません。": {
+  "en": "Decided only by the reactions people tap after playing. No AI scores are included.",
+  "zh": "只由玩过的人点按的反应数决定，不含AI评分。",
+  "ko": "플레이한 사람이 누른 반응 수로만 정해집니다. AI 점수는 들어가지 않습니다.",
+  "zh-hant": "只由玩過的人點按的反應數決定，不含AI評分。"
+ },
+ "1位は、まだ空いています。": {
+  "en": "First place is still open.",
+  "zh": "第一名还空着。",
+  "ko": "1위 자리는 아직 비어 있습니다.",
+  "zh-hant": "第一名還空著。"
+ },
+ "遊んだら、作品のページで「面白かった」や「またやりたい」を押してください。反応が{n}つ集まった作品から、ここに並びます。": {
+  "en": "After you play, tap “Had a blast” or “I'd play it again” on the page. Works appear here once they have {n} reactions.",
+  "zh": "玩过之后，请在作品页面点按反应按钮。集满{n}个反应的作品会出现在这里。",
+  "ko": "플레이한 뒤 작품 페이지에서 반응 버튼을 눌러 주세요. 반응이 {n}개 모인 작품부터 여기에 실립니다.",
+  "zh-hant": "玩過之後，請在作品頁面點按反應按鈕。集滿{n}個反應的作品會出現在這裡。"
+ },
+ "遊ぶ作品をえらぶ": {
+  "en": "Pick something to play",
+  "zh": "挑选要玩的作品",
+  "ko": "플레이할 작품 고르기",
+  "zh-hant": "挑選要玩的作品"
+ },
+ "「面白かった」「またやりたい」「雰囲気が好き」「応援してる」が押された数の合計で並べます。{n}つ以上集まった作品が対象です。": {
+  "en": "Ordered by the total number of taps on the four reaction buttons. Works need at least {n}.",
+  "zh": "按四个反应按钮的点按总数排列，至少需要{n}个。",
+  "ko": "네 가지 반응 버튼이 눌린 횟수의 합계로 정렬합니다. {n}개 이상 모인 작품이 대상입니다.",
+  "zh-hant": "依四個反應按鈕的點按總數排列，至少需要{n}個。"
+ },
+ "同じ端末からは、1つのボタンにつき1回だけ数えます。毎日1回、朝に入れ替わります。運営者の作品は入れていません。": {
+  "en": "Each button counts once per device. Updated once a day, in the morning Japan time. The site owner's own works are not included.",
+  "zh": "同一设备每个按钮只计一次。每天早上（日本时间）更新一次。不包含站长自己的作品。",
+  "ko": "같은 기기에서는 버튼마다 한 번만 셉니다. 매일 아침(일본 시간) 한 번 갱신됩니다. 운영자의 작품은 넣지 않습니다.",
+  "zh-hant": "同一裝置每個按鈕只計一次。每天早上（日本時間）更新一次。不包含站長自己的作品。"
+ },
+ "押された数で「みんなのランキング」が決まります": {
+  "en": "Your taps decide the players' ranking",
+  "zh": "点按数决定“玩家排行榜”",
+  "ko": "누른 횟수로 \"모두의 랭킹\"이 정해집니다",
+  "zh-hant": "點按數決定「玩家排行榜」"
  }
 }

@@ -39,7 +39,9 @@ for g in ALL:
     C=S/'m'/g['id']; f=C/f'{g["review"]["cover"]:03d}.webp'; g['iro']=iro(str(f))
     if not WORDS:
         im=Image.open(f).convert('RGB'); im.save(C/'og.jpg',quality=85); th=C/f't{g["review"]["cover"]:03d}.webp' # 一覧で使う小さい絵
-        if not th.exists(): [x.unlink() for x in C.glob('t*.webp')]; im.resize((640,360),Image.LANCZOS).save(th,quality=80,method=6)
+        cr=g['review'].get('crop')
+        if cr: x,y,w=(v*im.width/640 for v in cr); im=im.crop((int(x),int(y),int(x+w),int(y+w*9/16)))
+        if cr or not th.exists(): [x.unlink() for x in C.glob('t*.webp')]; im.resize((640,360),Image.LANCZOS).save(th,quality=80,method=6)
     p=R/f'data/yaku/{g["id"]}.json'; y=json.loads(p.read_text('utf8')) if p.exists() else {}
     g['tr']={l:y[l] for l in LANGS if l in y and len(y[l]['good'])==len(g['review']['good'])}
 # 載った順。初めて組み立てたときの時刻を覚える
@@ -79,7 +81,12 @@ SENT=json.loads((R/'data/x/sent.json').read_text('utf8')) if (R/'data/x/sent.jso
 SENT={k:v for k,v in SENT.items() if v.startswith('https://x.com/')} # 送信中は「送信」という仮の印が入る
 XME='https://x.com/ViewsEngineer'; KOKUCHI=XME+'/status/2138093562965512560' # 返信を集めている告知
 HP=lambda:'https://yuichi916.github.io/'+('' if L=='ja' else 'en/')
-def xk(k,to=''): return f'<blockquote><p>{h(k["text"])}</p><cite>{h(k["name"])}　<a href="https://x.com/{h(k["xid"])}/status/{k["no"]}" rel="nofollow ugc noopener">@{h(k["xid"])}</a>　{h(k["date"].replace("-","/"))}{to}</cite></blockquote>'
+# 日本語の見出しの約物を詰める。書体（Google 配信）に詰めの情報が無いので、余白の側だけを負の余白で消す
+KU=lambda s:re.sub('([、。，．」』）】])(?=[^<\\s])',r'<i class="ya">\1</i>',re.sub('([「『（【])',r'<i class="yb">\1</i>',s))
+def kumi(b): return re.sub(r'(<(h1|h2|h3|dt|b)(?: [^>]*)?>)(.*?)(</\2>)',lambda m:m[1]+''.join(x if x.startswith('<') else KU(x) for x in re.split('(<[^>]*>)',m[3]))+m[4],b,flags=re.S)
+CJ='[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]'
+tsu=lambda s:re.sub(r'\s*\n\s*',' ',re.sub(f'(?<={CJ})\\s*\\n\\s*(?={CJ})','',s)) # 投稿の改行をならす
+def xk(k,to=''): return f'<blockquote><p>{h(tsu(k["text"]))}</p><cite><b>{h(re.split("[|｜／/@＠]",k["name"])[0].strip() or k["name"])}</b><a href="https://x.com/{h(k["xid"])}/status/{k["no"]}" rel="nofollow ugc noopener">@{h(k["xid"])}</a>{to}</cite></blockquote>'
 def xwa(g):
     # 作品ページ: 作った人が X に書いた声と、X で話せる場所
     M=''.join(xk(k) for k in XK if k['id']==g['id']); u=SENT.get(g['id'])
@@ -94,7 +101,7 @@ def han(g,sv,rt):
     if g in CH:
         k=KI[g['id']]; url=f'{BASE}{LANGS[L][2]}g/{g["id"]}.html'; sh='https://x.com/intent/post?text='+quote(t('{x} で、AIの記録 {k} に勝ちました。',x=f'「{g["review"]["title"]}」' if L=='ja' else g['review']['title'],k=k['value'][L]))+'&url='+quote(url)
         cho=f'<section class="cho" id="chousen"><h2>{t("AIの記録に挑戦")}</h2><p class="kr"><b>{h(k["value"][L])}</b><span>{h(k["what"][L])}</span></p><p class="hint">{t("初めて遊んだAIの記録です。考えるあいだは時計を止めています。")}</p><div class="han" data-id="{g["id"]}" role="group" aria-label="{h(t("挑戦の結果"))}">{bt([("katta",t("勝った")),("maketa",t("負けた"))])}<a class="sub kachi" href="{h(sh)}" rel="noopener" hidden>{t("Xで自慢する")}</a><p role="status" class="hm"></p></div></section>'
-    return f'<div class="han" data-id="{g["id"]}" role="group" aria-label="{h(t("ひと押しで伝える"))}"><p>{t("使ってみて、どうでしたか" if sv else "遊んでみて、どうでしたか")}</p>'+bt(B)+f'<p role="status" class="hm"></p></div>{cho}<script src="{rt}hannou.js" defer></script>'
+    return f'<div class="han" data-id="{g["id"]}" role="group" aria-label="{h(t("ひと押しで伝える"))}"><p>{t("使ってみて、どうでしたか" if sv else "遊んでみて、どうでしたか")}</p>'+bt(B)+f'<p role="status" class="hm"></p></div><p class="mnk"><a href="../minna.html">{t("押された数で「みんなのランキング」が決まります")}</a></p>{cho}<script src="{rt}hannou.js" defer></script>'
 def sodatsu(g,rt):
     # 直して、もう一度遊んだ記録。なくなったと画面で確かめられた所だけを出す。残っている所は作った人にだけ渡す
     H=[x for x in g.get('history',[]) if x.get('checked')]
@@ -122,8 +129,8 @@ def page(path,title,desc,body,og='shoken.jpg',ld='',langs=None):
     OUT[d+path]=f'''<!doctype html>
 <html lang="{LANGS[L][0]}" data-rt="{rt}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{url}">{alt}<meta property="og:type" content="website"><meta property="og:locale" content="{LOC[L]}"><meta name="robots" content="max-image-preview:large,max-video-preview:-1"><meta property="og:site_name" content="{SITE[L]}"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:image" content="{BASE}{og}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ViewsEngineer"><link rel="icon" href="{rt}icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Zen+Kaku+Gothic+New:wght@400;700;900{FONT[L]}&display=swap"><link rel="stylesheet" href="{rt}style.css">{ld}{f"<script>window.L={js}</script>" if js else ""}</head>
 <body>{bar}<header><a class="logo" href="{up}index.html" aria-label="{h(t("初見 入口へ"))}"><b lang="ja">初見</b>{"<i>Shoken</i>" if L in ("en","ko") else ""}<span>{t("個人制作ゲームの紹介サイト")}</span></a><nav>{nav}</nav><details class="lang"><summary>{LANGS[L][1]}</summary><div>{"".join(lk(l) for l in ls if l!=L)}</div></details></header>
-<main>{body}</main>
-<footer><a href="{up}sagasu.html">{t("気分から1本さがす")}</a><a href="{up}matome.html">{t("作る人のための集計")}</a><a href="{up}shikumi.html">{t("このサイトのしくみ（遊んで書いているのはAIです）")}</a><a href="{up}touroku.html#hazusu">{t("掲載を直す・外す")}</a><span>{t("運営")} <a href="{HP()}">Views Engineer</a>（<a href="{XME}" rel="me noopener">X @ViewsEngineer</a>）</span><nav class="ls" aria-label="Language">{"".join(lk(l) for l in ls if l!=L)}</nav></footer><script src="{rt}ugoki.js" defer></script><script data-goatcounter="https://viewsengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+<main>{kumi(body) if L=="ja" else body}</main>
+<footer><a href="{up}minna.html">{t("みんなのランキング")}</a><a href="{up}sagasu.html">{t("気分から1本さがす")}</a><a href="{up}matome.html">{t("作る人のための集計")}</a><a href="{up}shikumi.html">{t("このサイトのしくみ（遊んで書いているのはAIです）")}</a><a href="{up}touroku.html#hazusu">{t("掲載を直す・外す")}</a><span>{t("運営")} <a href="{HP()}">Views Engineer</a>（<a href="{XME}" rel="me noopener">X @ViewsEngineer</a>）</span><nav class="ls" aria-label="Language">{"".join(lk(l) for l in ls if l!=L)}</nav></footer><script src="{rt}ugoki.js" defer></script><script data-goatcounter="https://viewsengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
 mm=lambda s:f'{int(s//60)}:{int(s%60):02d}'
 def img(g,n,rt,lazy=True,alt=''): return f'<img src="{rt}m/{g["id"]}/{n:03d}.webp" alt="{h(g["review"]["title"]+(" — "+alt if alt else ""))}" width="1280" height="720"{" loading=lazy" if lazy else ""}>'
 gloss=lambda g:f'<span class="g">{h(g["tr"][L]["title_sub"])}</span>' if L!='ja' and g['tr'][L].get('title_sub') and g['tr'][L]['title_sub']!=g['review']['title'] else ''
@@ -133,10 +140,29 @@ def tile(g,up,rt,i=None,data=False):
     r=g['review']; f=g.get('traits') or {}; s=' '.join([r['title'],T(g,'one_line'),g.get('author') or '',(g['tr'].get(L) or {}).get('title_sub') or '']).lower()
     D=f' data-g="{h(r["genre"] if g.get("kind")!="service" else "サービス")}" data-w="{h(f.get("words",""))}" data-s="{h(f.get("session",""))}" data-q="{h(s)}"' if data else ''
     return f'<a class="tile item" style="{sty(g)}" href="{up}g/{g["id"]}.html"{vid(g,rt)}{D}><div class="ph"><img src="{rt}m/{g["id"]}/t{r["cover"]:03d}.webp" alt="" width="640" height="360" loading="lazy">{f"<span class=n>{i}</span>" if i else ""}</div><div class="tc"><h3>{h(r["title"])}</h3><p>{h(T(g,"one_line"))}</p></div></a>'
+# みんなのランキング。人が押した反応の数だけで並べる（engine/ninki.py が毎日集める）。AI の点は入れない
+NK=json.loads((R/'data/ninki.json').read_text('utf8')) if (R/'data/ninki.json').exists() else {}
+NMIN,NTOP=3,5 # 反応が3つ集まったら順位に入る。5作品そろったらトップページにも出る
+npt=lambda g:sum(NK.get(g['id'],{}).values())
+MIN=sorted((g for g in ALL if g['source']!='own' and npt(g)>=NMIN),key=lambda g:(-npt(g),-NK[g['id']].get('mata',0),g['id']))
+def mno(gs): # 同じ数は同じ順位
+    o={}
+    for i,g in enumerate(gs,1): o[g['id']]=next((o[x['id']] for x in gs[:i-1] if npt(x)==npt(g)),i)
+    return o
+def mitem(g,i,up,rt):
+    n=NK[g['id']]; sv=g.get('kind')=='service'; B=[('omoshiroi','便利だった' if sv else '面白かった'),('mata','また使いたい' if sv else 'またやりたい'),('suki','雰囲気が好き'),('ouen','応援してる')]
+    return f'<a class="item" style="{sty(g)}" href="{up}g/{g["id"]}.html"{vid(g,rt)}><div class="ph"><img src="{rt}m/{g["id"]}/t{g["review"]["cover"]:03d}.webp" alt="" width="640" height="360" loading="lazy"></div><div class="cap"><span class="n no">{i}</span><h3>{h(g["review"]["title"])}{gloss(g)}</h3><span class="pt"><b class="n">{npt(g)}</b></span><p class="hk">'+''.join(f'<span>{t(x)} {n[k]}</span>' for k,x in B if n.get(k))+'</p></div></a>'
+def pick(gs,n=8):
+    # 入口の段は、同じ作者を2本まで（まとめて届いた日に1人で埋まらないように）
+    c=Counter(); o=[]
+    for g in gs:
+        k=g.get('xid') or g.get('author') or g['id']; c[k]+=1
+        if c[k]<=2: o.append(g)
+    return o[:n]
 wall=lambda gs,up,rt,c='',data=False:f'<div class="wall {c}">'+''.join(tile(g,up,rt,data=data) for g in gs)+'</div>'
 def item(g,i,up,rt):
     r=g['review']; pt=f'<span class="pt"><b class="n">{r["total"]}</b>/40</span>' if i else ''
-    return f'<a class="item" style="{sty(g)}" href="{up}g/{g["id"]}.html"{vid(g,rt)}><div class="ph"><img src="{rt}m/{g["id"]}/t{r["cover"]:03d}.webp" alt="" width="640" height="360" loading="lazy">{f"""<span class="n">{i}</span>""" if i else ""}</div><div class="cap"><div><h3>{h(r["title"])}{gloss(g)}</h3><p>{h(T(g,"praise"))}</p></div>{pt}</div></a>'
+    return f'<a class="item" style="{sty(g)}" href="{up}g/{g["id"]}.html"{vid(g,rt)}><div class="ph"><img src="{rt}m/{g["id"]}/t{r["cover"]:03d}.webp" alt="" width="640" height="360" loading="lazy"></div><div class="cap">{f"""<span class="n no">{i}</span>""" if i else ""}<h3>{h(r["title"])}{gloss(g)}</h3>{pt}<p>{h(T(g,"praise"))}</p></div></a>'
 def detail(g,rt):
     sv=g.get('kind')=='service'; r=g['review']; X=r['times']; up='../'; C=S/'m'/g['id']; ok=lambda n:(C/f'{n:03d}.webp').exists(); i=NO.get(g['id']); f=g.get('traits') or {}
     med=f'<video src="{rt}m/{g["id"]}/v.mp4" poster="{rt}m/{g["id"]}/{r["cover"]:03d}.webp" width="1280" height="720" autoplay muted loop playsinline controls></video>' if r['video'] else img(g,r['cover'],rt,False)
@@ -193,23 +219,29 @@ def build():
     wor=f'<section class="two"><h2>{t("ひとりで作っていると")}</h2><dl class="wor">'+''.join(f'<div><dt>{"「"+x+"」" if L=="ja" else t(x)}</dt><dd>{t(y)}</dd></div>' for x,y in WORRY)+'</dl></section>'
     [t(x) for x,_ in WORRY]
     r1=A(rank)[0]; ichi=f'<a class="ichi item" style="{sty(r1)}" href="g/{r1["id"]}.html"{vid(r1,rt)}><div class="ph">{img(r1,r1["review"]["cover"],rt)}</div><div class="in"><span class="n">{NO[r1["id"]]}</span><h3>{h(r1["review"]["title"])}{gloss(r1)}</h3><p>{h(T(r1,"praise"))}</p><span class="pt"><b class="n">{r1["review"]["total"]}</b>/40</span></div></a>'
-    sec=lambda ti,b:f'<section><h2>{ti}</h2>{b}</section>'; grid=lambda gs,c='':f'<div class="grid {c}">'+''.join(item(g,NO.get(g['id']),'',rt) for g in gs)+'</div>'
-    xs=[xk(k,f'　<a href="g/{k["id"]}.html">{h(names[k["id"]])}</a>' if k['id'] in names else '') for k in XK][:6]
-    XV=f'<section><h2>{t("Xに届いた声")}</h2><div class="vo">{"".join(xs)}</div><p class="act"><a class="sub" href="{KOKUCHI}" rel="noopener">{t("Xでほかの声を読む・返信する")}</a></p></section>' if xs else ''
-    UN=f'<section class="two un" id="unei"><h2>{t("運営している人")}</h2><div><p class="odt">Views Engineer</p><p style="margin-top:14px">{t("「初見」は人の名前ではなく、このサイトの名前です。「しょけん」と読みます。")}<br>{t("作って動かしているのは Views Engineer。自分でもゲームや動画を作り、公開しています。")}</p><p class="act"><a class="go" href="{XME}" rel="me noopener">{t("Xで話しかける")}　@ViewsEngineer</a><a class="sub" href="{HP()}" rel="me">{t("Views Engineer のホームページ")}</a></p></div></section>'
-    page('index.html',f'{SITE[L]}{"（しょけん）" if L=="ja" else ""}｜{t("個人制作のブラウザゲームとサービスの紹介")}',t('個人で作ったゲームやサービスのアドレスを送ると、見どころ動画と感想のついた紹介ページができ、好みの合う人の前に出ます。無料。'),hero+'<div class="w">'+f'<section><h2 id="nh">{t("あたらしく載った作品")}</h2>'+wall(A(NEW)[:8],'',rt,'eight')+f'<p class="hint" id="nw" hidden>{t("好みは、この端末の中だけで覚えています。")} <button type="button" class="lk">{t("忘れる")}</button></p><p class="act"><a class="go" href="itiran.html">{t("全部の作品を見る（{n}本）",n=len(A(ALL)))}</a><a class="sub" href="sagasu.html">{t("気分から1本さがす")}</a></p></section>'
-      +(sec(t('きょうの挑戦'),kyou(A(CH)[0],rt)+f'<p class="act"><a class="sub" href="chousen.html">{t("ほかの記録に挑戦する（{n}本）",n=len(A(CH)))}</a></p>') if A(CH) else '')
-      +wor+sec(t('トップ10'),ichi+f'<div class="grid ten">'+''.join(item(g,NO[g['id']],'',rt) for g in A(rank)[1:])+'</div>')
-      +f'<section class="dw" id="docchi"><h2>{t("どっちを遊びたい？")}</h2>{DO}</section>'
-      +f'<section><h2>{t("種類でえらぶ")}</h2>'+''.join(f'<div class="tana"><h3><a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a></h3>{wall([g for g in A(gs) if g not in NEW[:8]][:4],"",rt,"row")}</div>' for a,b,_,gs in KIND[:5] if A(gs))+f'<p class="also">'+''.join(f'<a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a>' for a,b,_,gs in KIND[5:] if A(gs))+'</p></section>'
-      +(sec(t('ゲーム以外のサービス'),wall(A(SV)[:4],'',rt,'row')) if A(SV) else '')+shinchaku(A(NEW)[:10],ADD,t,L,lambda g:g['review']['title'],lambda g:T(g,'one_line'))+XV+suii(ALL,ADD,t,L)
-      +f'</div><section class="call"><p>{t("次は、あなたの作品を。")}</p><a class="go" href="touroku.html">{t("作品を送る")}</a></section><div class="w">'+UN+(sec(t('運営者が作ったゲーム'),wall(A(own),'',rt,'row')) if A(own) else '')+f'</div><script id="nd" type="application/json">{nd}</script><script id="cd" type="application/json">{cd}</script><script src="{rt}konomi.js" defer></script><script src="{rt}chousen.js" defer></script><script src="{rt}docchi.js" defer></script>',
+    sh=lambda ti,m='',i='':f'<div class="sh"><h2{i}>{ti}</h2>{m}</div>'; go=lambda u,x,a='':f'<a class="sub" href="{u}"{a}>{x}</a>'; sec=lambda ti,b,m='':f'<section>{sh(ti,m)}{b}</section>'; grid=lambda gs,c='':f'<div class="grid {c}">'+''.join(item(g,NO.get(g['id']),'',rt) for g in gs)+'</div>'
+    xs=[xk(k,f'<a href="g/{k["id"]}.html">{h(names[k["id"]])}</a>' if k['id'] in names else '') for k in XK][:6]
+    XV=sec(t("Xに届いた声"),f'<div class="vo">{"".join(xs)}</div>',go(KOKUCHI,t("Xでほかの声を読む・返信する"),' rel="noopener"')) if xs else ''
+    UN=f'<section class="two un" id="unei"><h2>{t("運営している人")}</h2><div><p class="odt">Views Engineer</p><p style="margin-top:14px">{t("「初見」は人の名前ではなく、このサイトの名前です。「しょけん」と読みます。")}<br>{t("作って動かしているのは Views Engineer。自分でもゲームや動画を作り、公開しています。")}</p><p class="act"><a class="go" href="{XME}" rel="me noopener">{t("Xで話しかける")}　@ViewsEngineer</a><a class="sub" href="{HP()}" rel="me">{t("Views Engineer のホームページ")}</a></p>'+(f'<h3 class="ow">{t("運営者が作ったゲーム")}</h3>'+wall(A(own),"",rt,"row") if A(own) else "")+'</div></section>'
+    page('index.html',f'{SITE[L]}{"（しょけん）" if L=="ja" else ""}｜{t("個人制作のブラウザゲームとサービスの紹介")}',t('個人で作ったゲームやサービスのアドレスを送ると、見どころ動画と感想のついた紹介ページができ、好みの合う人の前に出ます。無料。'),hero+'<div class="w">'+f'<section>{sh(t("あたらしく載った作品"),go("itiran.html",t("全部の作品を見る（{n}本）",n=len(A(ALL)))),chr(32)+"id=nh")}'+wall(pick(A(NEW)),'',rt,'eight')+f'<p class="hint" id="nw" hidden>{t("好みは、この端末の中だけで覚えています。")} <button type="button" class="lk">{t("忘れる")}</button></p></section>'
+      +(sec(t('きょうの挑戦'),kyou(A(CH)[0],rt),go("chousen.html",t("ほかの記録に挑戦する（{n}本）",n=len(A(CH))))) if A(CH) else '')
+      +sec(t('トップ10'),ichi+f'<div class="grid ten">'+''.join(item(g,NO[g['id']],'',rt) for g in A(rank)[1:])+'</div>',go('minna.html',t('みんなのランキング')))
+      +(sec(t('みんなのランキング'),f'<div class="grid ten">'+''.join(mitem(g,mno(A(MIN))[g['id']],'',rt) for g in A(MIN)[:9])+'</div>',go('minna.html',t('順位の決まりを見る'))) if len(A(MIN))>=NTOP else '')
+      +f'<section class="dw" id="docchi">{sh(t("どっちを遊びたい？"),go("sagasu.html",t("気分から1本さがす")))}{DO}</section>'
+      +f'<section>{sh(t("種類でえらぶ"))}<div class="tanas">'+''.join(f'<div class="tana"><h3><a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a></h3>{wall([g for g in A(gs) if g not in NEW[:8]][:4],"",rt,"row")}</div>' for a,b,_,gs in KIND[:5] if A(gs))
+      +(f'<div class="tana"><h3><a href="itiran.html">{t("ゲーム以外のサービス")}<span class="n">{len(A(SV))}</span></a></h3>{wall(A(SV)[-4:],"",rt,"row")}</div>' if A(SV) else '')+'</div><p class="also">'+''.join(f'<a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a>' for a,b,_,gs in KIND[5:] if A(gs))+'</p></section>'
+      +f'<div class="duo">{shinchaku(A(NEW)[:8],ADD,t,L,lambda g:g["review"]["title"],lambda g:T(g,"one_line"))}{suii(ALL,ADD,t,L)}</div>'+XV+wor
+      +f'</div><section class="call"><h2>{t("次は、あなたの作品を。")}</h2><a class="go" href="touroku.html">{t("作品を送る")}</a></section><div class="w">'+UN+f'</div><script id="nd" type="application/json">{nd}</script><script id="cd" type="application/json">{cd}</script><script src="{rt}konomi.js" defer></script><script src="{rt}chousen.js" defer></script><script src="{rt}docchi.js" defer></script>',
       ld=LD({'@type':'WebSite','name':SITE[L],'url':U(''),'inLanguage':LANGS[L][0],'publisher':{'@type':'Person','name':'Views Engineer','url':HP(),'sameAs':[XME]}},lst(A(NEW)[:8])))
     # 全部の作品。しぼり込みは itiran.js。動かなくても全部の作品へのリンクが並ぶ
     allw=A(NEW)+A(own); ct=Counter(g['review']['genre'] if g.get('kind')!='service' else 'サービス' for g in allw)
     chip=lambda n,v,x,c='':f'<label class="op"><input type="radio" name="{n}" value="{h(v)}"{c}><span>{x}</span></label>'
     [t(x) for x in('アクション','パズル','のんびり','作戦','物語','実験','サービス')] if WORDS else 0
     page('itiran.html',f'{t("作品一覧。個人制作のブラウザゲームとサービス")}｜{SITE[L]}',t('個人で作られた、ブラウザで遊べるゲームとサービスの一覧。種類、長さ、言葉でしぼれます。新しく載った順。'),f'''<div class="w"><div class="hd"><h1>{t("作品一覧")}</h1></div><form id="fl" class="fl"><label class="kw"><span>{t("題や作った人でさがす")}</span><input type="search" name="q" autocomplete="off"></label><div class="ops" role="group" aria-label="{h(t("種類"))}">{chip("g","",t("すべて")," checked")}{"".join(chip("g",k,f"{t(k)} {ct[k]}") for k in ("アクション","パズル","のんびり","作戦","物語","実験","サービス") if ct[k])}</div><div class="ops ck2"><label class="op"><input type="checkbox" name="s" value="1分くらい"><span>{t("1分くらい")}</span></label><label class="op"><input type="checkbox" name="w" value="言葉がいらない"><span>{t("言葉がいらない")}</span></label>{f'<label class="op"><input type="checkbox" name="w" value="日本語で遊べる"><span>{t("日本語で遊べる")}</span></label>' if L=="ja" else ""}</div></form><p id="cnt" role="status" class="cnt">{t("{n}本",n=len(allw))}</p>{wall(allw,"",rt,"all",True)}<p class="cnt" id="zero" hidden>{t("合う作品がありません。条件を1つ外してください。")}</p></div><script src="{rt}itiran.js" defer></script>''',ld=LD(crumb((SITE[L],''),(t('作品一覧'),'itiran.html')),lst(allw)))
+    # みんなのランキング。まだ数が無くてもページは置き、集まりしだい自動で並ぶ
+    [t(x) for x in('便利だった','また使いたい','面白かった','またやりたい','雰囲気が好き','応援してる','順位の決まりを見る','みんなのランキング')] if WORDS else 0
+    ml=A(MIN)[:50]; mo=mno(ml)
+    page('minna.html',f'{t("みんなのランキング")}｜{SITE[L]}',t('遊んだ人が押した反応の数だけで決まる、個人制作のブラウザゲームとサービスのランキング。'),f'''<div class="w"><div class="hd"><h1>{t("みんなのランキング")}</h1><p class="lead">{t("遊んだ人が押した反応の数だけで決まります。AIの点は入っていません。")}</p></div>'''+(f'<div class="grid ten">{"".join(mitem(g,mo[g["id"]],"",rt) for g in ml)}</div>' if ml else f'<div class="mada"><p class="odt">{t("1位は、まだ空いています。")}</p><p>{t("遊んだら、作品のページで「面白かった」や「またやりたい」を押してください。反応が{n}つ集まった作品から、ここに並びます。",n=NMIN)}</p><p class="act"><a class="go" href="itiran.html">{t("遊ぶ作品をえらぶ")}</a><a class="sub" href="docchi.html">{t("どっちを遊びたい？")}</a></p></div>')+f'<div class="note"><p>{t("「面白かった」「またやりたい」「雰囲気が好き」「応援してる」が押された数の合計で並べます。{n}つ以上集まった作品が対象です。",n=NMIN)}</p><p>{t("同じ端末からは、1つのボタンにつき1回だけ数えます。毎日1回、朝に入れ替わります。運営者の作品は入れていません。")}</p></div></div>',ld=LD(crumb((SITE[L],''),(t('みんなのランキング'),'minna.html')),lst(ml)) if ml else LD(crumb((SITE[L],''),(t('みんなのランキング'),'minna.html'))))
     # AIの記録に挑戦
     if A(CH) or WORDS:
         rows=''.join(f'<a class="tile item" style="{sty(g)}" href="g/{g["id"]}.html#chousen"{vid(g,rt)}><div class="ph"><img src="{rt}m/{g["id"]}/{th(g)}.webp" alt="" width="640" height="360" loading="lazy"><span class="n ks" data-id="{g["id"]}" hidden></span></div><div class="tc"><h3>{h(g["review"]["title"])}</h3><p class="kv2">{h(KI[g["id"]]["value"][L])}</p><p>{h(KI[g["id"]]["what"][L])}</p></div></a>' for g in A(CH))
