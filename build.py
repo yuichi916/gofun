@@ -75,6 +75,7 @@ def koe(g,rt):
 XK=json.loads((R/'data/xkoe.json').read_text('utf8')) if (R/'data/xkoe.json').exists() else []
 XK=sorted((k for k in XK if k['ok']),key=lambda k:int(k['no']),reverse=True) # X に届いた声。新しい順。書かれた言葉のまま、元の投稿へつなぐ
 SENT=json.loads((R/'data/x/sent.json').read_text('utf8')) if (R/'data/x/sent.json').exists() else {}
+SENT={k:v for k,v in SENT.items() if v.startswith('https://x.com/')} # 送信中は「送信」という仮の印が入る
 XME='https://x.com/ViewsEngineer'; KOKUCHI=XME+'/status/2138093562965512560' # 返信を集めている告知
 HP=lambda:'https://yuichi916.github.io/'+('' if L=='ja' else 'en/')
 def xk(k,to=''): return f'<blockquote><p>{h(k["text"])}</p><cite>{h(k["name"])}　<a href="https://x.com/{h(k["xid"])}/status/{k["no"]}" rel="nofollow ugc noopener">@{h(k["xid"])}</a>　{h(k["date"].replace("-","/"))}{to}</cite></blockquote>'
@@ -197,9 +198,9 @@ def build():
     XV=f'<section><h2>{t("Xに届いた声")}</h2><div class="vo">{"".join(xs)}</div><p class="act"><a class="sub" href="{KOKUCHI}" rel="noopener">{t("Xでほかの声を読む・返信する")}</a></p></section>' if xs else ''
     UN=f'<section class="two un" id="unei"><h2>{t("運営している人")}</h2><div><p class="odt">Views Engineer</p><p style="margin-top:14px">{t("「初見」は人の名前ではなく、このサイトの名前です。「しょけん」と読みます。")}<br>{t("作って動かしているのは Views Engineer。自分でもゲームや動画を作り、公開しています。")}</p><p class="act"><a class="go" href="{XME}" rel="me noopener">{t("Xで話しかける")}　@ViewsEngineer</a><a class="sub" href="{HP()}" rel="me">{t("Views Engineer のホームページ")}</a></p></div></section>'
     page('index.html',f'{SITE[L]}{"（しょけん）" if L=="ja" else ""}｜{t("個人制作のブラウザゲームとサービスの紹介")}',t('個人で作ったゲームやサービスのアドレスを送ると、見どころ動画と感想のついた紹介ページができ、好みの合う人の前に出ます。無料。'),hero+'<div class="w">'+f'<section><h2 id="nh">{t("あたらしく載った作品")}</h2>'+wall(A(NEW)[:8],'',rt,'eight')+f'<p class="hint" id="nw" hidden>{t("好みは、この端末の中だけで覚えています。")} <button type="button" class="lk">{t("忘れる")}</button></p><p class="act"><a class="go" href="itiran.html">{t("全部の作品を見る（{n}本）",n=len(A(ALL)))}</a><a class="sub" href="sagasu.html">{t("気分から1本さがす")}</a></p></section>'
-      +f'<section class="dw" id="docchi"><h2>{t("どっちを遊びたい？")}</h2>{DO}</section>'
       +(sec(t('きょうの挑戦'),kyou(A(CH)[0],rt)+f'<p class="act"><a class="sub" href="chousen.html">{t("ほかの記録に挑戦する（{n}本）",n=len(A(CH)))}</a></p>') if A(CH) else '')
       +wor+sec(t('トップ10'),ichi+f'<div class="grid ten">'+''.join(item(g,NO[g['id']],'',rt) for g in A(rank)[1:])+'</div>')
+      +f'<section class="dw" id="docchi"><h2>{t("どっちを遊びたい？")}</h2>{DO}</section>'
       +f'<section><h2>{t("種類でえらぶ")}</h2>'+''.join(f'<div class="tana"><h3><a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a></h3>{wall([g for g in A(gs) if g not in NEW[:8]][:4],"",rt,"row")}</div>' for a,b,_,gs in KIND[:5] if A(gs))+f'<p class="also">'+''.join(f'<a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a>' for a,b,_,gs in KIND[5:] if A(gs))+'</p></section>'
       +(sec(t('ゲーム以外のサービス'),wall(A(SV)[:4],'',rt,'row')) if A(SV) else '')+(sec(t('遊んだ人の感想'),f'<div class="vo">{"".join(vo)}</div>') if vo else '')+XV
       +f'</div><section class="call"><p>{t("次は、あなたの作品を。")}</p><a class="go" href="touroku.html">{t("作品を送る")}</a></section><div class="w">'+UN+(sec(t('運営者が作ったゲーム'),wall(A(own),'',rt,'row')) if A(own) else '')+f'</div><script id="nd" type="application/json">{nd}</script><script id="cd" type="application/json">{cd}</script><script src="{rt}konomi.js" defer></script><script src="{rt}chousen.js" defer></script><script src="{rt}docchi.js" defer></script>',
