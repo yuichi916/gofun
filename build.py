@@ -131,6 +131,8 @@ def page(path,title,desc,body,og='shoken.jpg',ld='',langs=None):
 <footer><a href="{up}sagasu.html">{t("気分から1本さがす")}</a><a href="{up}matome.html">{t("作る人のための集計")}</a><a href="{up}shikumi.html">{t("このサイトのしくみ（遊んで書いているのはAIです）")}</a><a href="{up}touroku.html#hazusu">{t("掲載を直す・外す")}</a><span>{t("運営")} <a href="{HP()}">Views Engineer</a>（<a href="{XME}" rel="me noopener">X @ViewsEngineer</a>）</span><nav class="ls" aria-label="Language">{"".join(lk(l) for l in ls if l!=L)}</nav></footer><script src="{rt}ugoki.js" defer></script><script data-goatcounter="https://viewsengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
 mm=lambda s:f'{int(s//60)}:{int(s%60):02d}'
 def img(g,n,rt,lazy=True,alt=''): return f'<img src="{rt}m/{g["id"]}/{n:03d}.webp" alt="{h(g["review"]["title"]+(" — "+alt if alt else ""))}" width="1280" height="720"{" loading=lazy" if lazy else ""}>'
+SK=json.loads((R/'yaku/seek.json').read_text('utf8'))
+seek=lambda g:h(g['seek']) if L=='ja' else h(SK[g['seek']][L]) if g['seek'] in SK else f'<span lang="ja">{h(g["seek"])}</span>' # 作った人の文は訳さない。入力欄の例文どおりの言葉だけ訳がある
 gloss=lambda g:f'<span class="g">{h(g["tr"][L]["title_sub"])}</span>' if L!='ja' and g['tr'][L].get('title_sub') and g['tr'][L]['title_sub']!=g['review']['title'] else ''
 vid=lambda g,rt:f' data-v="{rt}m/{g["id"]}/v.mp4"' if g['review']['video'] else ''
 def tile(g,up,rt,i=None,data=False):
@@ -159,7 +161,7 @@ def detail(g,rt):
     if f.get('hands') in HAND: F.append((t('操作'),kl(f['hands'])))
     fact='<dl class="fact">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in F)+'</dl>'
     if g.get('odai'): F.append((t('お題'),f'<a href="{up}odai.html">{mon(g["odai"])}</a>'))
-    if g.get('seek'): F.append((t('さがしている人'),h(g['seek'])))
+    if g.get('seek'): F.append((t('さがしている人'),seek(g)))
     pr=f'<section class="two"><h2>{t("作った人から")}</h2><p class="pr">{h(g["pr"])}</p></section>' if g.get('pr') else ''
     url=f'{BASE}{LANGS[L][2]}g/{g["id"]}.html'; share='https://x.com/intent/post?text='+quote((f'「{r["title"]}」' if L=='ja' else r['title']+' — ')+T(g,'praise'))+'&url='+quote(url)
     like=f'<section><h2>{t("これが好きなら")}</h2><div class="grid">'+''.join(item(x,None,up,rt) for x in near(g))+'</div></section>' if f and len(TR)>3 else ''
@@ -220,7 +222,7 @@ def build():
         page('chousen.html',f'{t("AIの記録に挑戦できるブラウザゲーム")}｜{SITE[L]}',t('AIが初めて遊んだときの記録に、あなたは勝てるか。個人制作のブラウザゲームで、毎日1本の挑戦。'),f'''<div class="w"><div class="hd"><h1>{t("AIの記録に、勝てますか。")}</h1><p class="lead">{t("AIが初めて遊んだときの記録です。きょうの1本は、日本時間の0時に替わります。")}</p><p id="seiseki" class="lead" hidden></p></div>{kyou(A(CH)[0],rt) if A(CH) else ''}<section style="margin-top:60px"><h2>{t("全部の記録")}</h2><div class="wall all">{rows}</div></section><div class="note"><p>{t("AIは考えるあいだ、ゲームの時計を止めています。人と同じ条件ではないので、遊びとして楽しんでください。勝ち負けは自己申告です。")}</p></div></div><script id="cd" type="application/json">{cd}</script><script src="{rt}chousen.js" defer></script>''',ld=LD(crumb((SITE[L],''),(t('挑戦'),'chousen.html')),lst(A(CH))))
     # 毎月のお題と仲間さがし
     o=OD[-1]; en=lambda m:[g for g in A(NEW) if g.get('odai')==m]; sk=[g for g in A(NEW) if g.get('seek')]
-    def who(g): return f'<div><dt><a href="g/{g["id"]}.html">{h(g["review"]["title"])}</a></dt><dd>{h(g["seek"])}<br>{h(g.get("author") or "")} '+(f'<a href="https://x.com/{h(g["xid"])}" rel="nofollow ugc noopener">@{h(g["xid"])}</a>' if g.get('xid') else f'<a href="{h(g["web"])}" rel="nofollow ugc noopener">{t("Webサイト")}</a>' if g.get('web') else '')+'</dd></div>'
+    def who(g): return f'<div><dt><a href="g/{g["id"]}.html" lang="ja">{h(g["review"]["title"])}</a>{gloss(g)}</dt><dd>{seek(g)}<br><span lang="ja">{h(g.get("author") or "")}</span> '+(f'<a href="https://x.com/{h(g["xid"])}" rel="nofollow ugc noopener">@{h(g["xid"])}</a>' if g.get('xid') else f'<a href="{h(g["web"])}" rel="nofollow ugc noopener">{t("Webサイト")}</a>' if g.get('web') else '')+'</dd></div>'
     old=''.join(sec(t('{m}のお題',m=mon(x['m']))+'　'+t(QUAD[x['q']]),wall(en(x['m']),'',rt,'row')) for x in OD[-2:-14:-1] if en(x['m']))
     page('odai.html',f'{t("ゲーム制作のお題と仲間さがし")}｜{SITE[L]}',t('個人制作のゲームでまだ少ない組み合わせを、毎月ひとつお題にします。締切は月末、参加は無料。いっしょに作る人もさがせます。'),f'''<div class="w"><div class="hd"><p class="lead" style="margin:0 0 10px">{t("{m}のお題",m=mon(o["m"]))}</p><h1>{t(QUAD[o["q"]])}</h1><p class="lead">{t("載っている{n}本を地図に置いたら、ここには{m}本しかありませんでした。あなたの1本で埋めてください。",n=o["n"],m=o["k"])}</p><p class="act"><a class="go" href="touroku.html#odai">{t("お題で作って送る")}</a></p><p class="hint" style="margin-top:22px">{t("月末までに送ってください。前に作ったものでも、短い試作でも、AIを使ったものでもかまいません。順位はつけません。")}</p></div>
 <section style="margin-top:0"><h2>{t("地図で見る")}</h2>{spots(tr,rt)}</section>

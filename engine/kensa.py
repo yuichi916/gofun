@@ -16,7 +16,7 @@ fix=[p for p in P if 'g/' not in p]; jp=[p for p in fix if 'j/' in p]; fx2=[p fo
 for p in fix:
     # ほかの言語の固定ページに、訳し忘れた日本語が残っていないか（作品名の出る入口は除く）
     if '/' in p and not p.startswith('j/') and 'index' not in p:
-        t=re.sub(r'五分あそび|しょけん|<(script|style)\b.*?</\1>|<a [^>]*lang="ja".*?</a>|<a class="tile.*?</a>|<[^>]+>','',TX[p],flags=re.S); m=re.search('[ぁ-ん]{2,}',t)
+        t=re.sub(r'五分あそび|しょけん|<(script|style)\b.*?</\1>|<a [^>]*lang="ja".*?</a>|<span lang="ja">.*?</span>|<a class="tile.*?</a>|<[^>]+>','',TX[p],flags=re.S); m=re.search('[ぁ-ん]{2,}',t)
         if m: ng.append((p,'日本語が残る',t[max(0,m.start()-10):m.end()+10]))
 # 検索向け: 題と説明が空でなく、同じ言語の中で重ならない。大見出しは1つ。構造の情報が読める。サイトマップと実物が合う
 import json; T1={}; sm=(S/'sitemap.xml').read_text('utf8'); __import__('xml.dom.minidom').dom.minidom.parseString(sm.encode())
