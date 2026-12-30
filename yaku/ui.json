@@ -1576,5 +1576,17 @@
   "zh": "因为你选了“{t}”",
   "ko": "‘{t}’을(를) 고른 당신에게",
   "zh-hant": "因為你選了「{t}」"
+ },
+ "あなたの好みを知るための質問です。作品の優劣を決めるものではありません。": {
+  "en": "This is to learn your taste, not to judge which game is better.",
+  "zh": "这是为了了解你的喜好，并不是评判作品的优劣。",
+  "ko": "당신의 취향을 알기 위한 질문이에요. 작품의 우열을 가리는 것이 아닙니다.",
+  "zh-hant": "這是為了了解你的喜好，並不是評判作品的優劣。"
+ },
+ "選んだ結果は、あなたに合いそうなゲームをすすめる材料としてだけ使います。票として数えたり、作品の点数や順位に使ったりはしません。": {
+  "en": "Your picks are used only to recommend games that may suit you. They are never counted as votes or used for any game's score or ranking.",
+  "zh": "你的选择只用来推荐可能适合你的游戏，不会计为投票，也不会影响作品的评分或排名。",
+  "ko": "고른 결과는 당신에게 맞을 만한 게임을 추천하는 데에만 써요. 표로 세거나 작품의 점수나 순위에 쓰지 않습니다.",
+  "zh-hant": "你的選擇只用來推薦可能適合你的遊戲，不會計為投票，也不會影響作品的評分或排名。"
  }
 }
