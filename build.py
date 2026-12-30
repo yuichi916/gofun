@@ -9,6 +9,7 @@ from PIL import Image,ImageDraw,ImageFont
 from iro import iro
 sys.stdout.reconfigure(encoding='utf8'); R=pathlib.Path(__file__).parent; S=R/'site'; h=lambda x:html.escape(str(x)); BASE='https://yuichi916.github.io/gofun/'
 WORDS='--words' in sys.argv
+CATCH=json.loads((R/'data/catch.json').read_text('utf8')) if (R/'data/catch.json').exists() else {} # 作品を一言で表すコピー。engine/kyatchi.py が作る。手で直してよい
 LANGS={'ja':('ja','日本語',''),'en':('en','English','en/'),'zh':('zh-Hans','简体中文','zh/'),'zh-hant':('zh-Hant','繁體中文','zh-hant/'),'ko':('ko','한국어','ko/')} # 名前: (html の lang, 表に出す名前, 置き場)
 FONT={'ja':'','en':'','zh':'&family=Noto+Sans+SC:wght@400;700;900','zh-hant':'&family=Noto+Sans+TC:wght@400;700;900','ko':'&family=Noto+Sans+KR:wght@400;700;900'}
 SITE={'ja':'初見','en':'Shoken 初見','zh':'初見','zh-hant':'初見','ko':'Shoken 初見'}
@@ -98,12 +99,12 @@ def detail(g,rt):
     pr=f'<section class="two"><h2>{t("作った人から")}</h2><p class="pr">{h(g["pr"])}</p></section>' if g.get('pr') else ''
     url=f'{BASE}{LANGS[L][2]}g/{g["id"]}.html'; share='https://x.com/intent/post?text='+quote((f'「{r["title"]}」' if L=='ja' else r['title']+' — ')+T(g,'praise'))+'&url='+quote(url)
     like=f'<section><h2>{t("これが好きなら")}</h2><div class="grid">'+''.join(item(x,None,up,rt) for x in near(g))+'</div></section>' if f and len(TR)>3 else ''
-    ct=f'{r["title"]}\n{T(g,"praise")}\n\n{T(g,"story")}\n\n{g["url"]}'
+    c=CATCH.get(g['id'],{}).get(L,''); ct=f'{r["title"]}\n{c+chr(10) if c else ""}{T(g,"praise")}\n\n{T(g,"story")}\n\n{g["url"]}'
     free=f'<section class="two"><h2>{t("作った方へ")}</h2><div><p class="story">{t("このページの紹介文、画面、動画は、自由に転載できます。連絡も、出どころの表記もいりません。")}</p><p class="act"><button class="go" type="button" id="cp" data-c="{h(ct)}" data-a="{h(t("コピーしました"))}" data-b="{h(t("コピーできませんでした"))}">{t("紹介文をコピー")}</button>'+(f'<a class="sub" href="{rt}m/{g["id"]}/v.mp4" download="{g["id"]}.mp4">{t("動画を保存")}</a>' if r['video'] else '')+f'<a class="sub" href="{rt}m/{g["id"]}/og.jpg" download="{g["id"]}.jpg">{t("画面を保存")}</a></p></div></section><script>cp.onclick=()=>navigator.clipboard.writeText(cp.dataset.c).then(()=>cp.textContent=cp.dataset.a,()=>cp.textContent=cp.dataset.b)</script>'
     ld='<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'WebApplication' if sv else 'VideoGame','name':r['title'],'description':T(g,'one_line'),'url':g['url'],'inLanguage':LANGS[L][0],'image':f'{BASE}m/{g["id"]}/og.jpg','operatingSystem' if sv else 'gamePlatform':'Web browser','author':{'@type':'Person','name':g.get('author') or ''}},ensure_ascii=False).replace('<','\\u003c')+'</script>'
     made=t('{d} に、AIが{m}使って書きました。' if sv else '{d} に、AIが{m}遊んで書きました。',d=h(r['date'].replace('-','/')),m=mm(r['played']))
     yk=t('このページは、日本語の紹介文をAIが訳したものです。'); yk='' if L=='ja' else f'<p>{yk}</p>'
-    page(f'g/{g["id"]}.html',f'{r["title"]}｜{T(g,"one_line")}｜{SITE[L]}',T(g,'praise'),f'''<div style="{sty(g)}"><div class="band on-c">{tag}<h1>{h(T(g,"praise"))}</h1><p class="lead"><b>{h(r["title"])}</b>{h(T(g,"one_line"))}</p></div>
+    page(f'g/{g["id"]}.html',f'{r["title"]}｜{T(g,"one_line")}｜{SITE[L]}',T(g,'praise'),f'''<div style="{sty(g)}"><div class="band on-c">{tag}<h1>{h(c or T(g,"praise"))}</h1><p class="lead"><b>{h(r["title"])}</b>{h(T(g,"one_line"))}</p>{f'<p class="say">{h(T(g,"praise"))}</p>' if c else ''}</div>
 <div class="pw"><div class="big">{med}</div><p class="act"><a class="go" href="{h(g["url"])}" rel="noopener" data-goatcounter-click="asobu-{g["id"]}">{t("使ってみる" if sv else "遊んでみる")}</a><a class="sub" href="{h(share)}" rel="noopener">{t("Xで教える")}</a></p>
 <section class="read"><div><h2>{t("使ってみた" if sv else "遊んでみた")}</h2><p class="story" style="margin-top:26px">{h(T(g,"story"))}</p><p class="story" style="margin-top:26px"><b>{t("こんな人に")}</b><br>{h(T(g,"for_whom"))}</p></div>{fact}</section>
 {pr}{score}<section><h2>{t("よかったところ")}</h2><div class="good">{good}</div></section>
