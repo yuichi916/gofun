@@ -24,6 +24,7 @@ def t(s,**k):
 TOP=10 # 順位と点を出すのは上位だけ。ほかは点を出さずに全部載せる
 J=dict(again='またやりたいか',fresh='ほかにない所',look='見た目と仕上がり',easy='入りやすさ')
 CSS=(R/'style.css').read_text('utf8')
+from suii import suii # 載っている作品の数の推移（トップ）
 G=[json.loads(p.read_text('utf8')) for p in sorted((R/'data/games').glob('*.json'))]
 WAIT={g['id'] for g in G if not g.get('review')} # いま遊んでいる途中の作品。画像を消さない
 G=[g for g in G if g.get('review') and g['review']['ok_to_publish'] and g['review']['real_play']!='遊べなかった' and not g.get('hidden')]
@@ -202,7 +203,7 @@ def build():
       +wor+sec(t('トップ10'),ichi+f'<div class="grid ten">'+''.join(item(g,NO[g['id']],'',rt) for g in A(rank)[1:])+'</div>')
       +f'<section class="dw" id="docchi"><h2>{t("どっちを遊びたい？")}</h2>{DO}</section>'
       +f'<section><h2>{t("種類でえらぶ")}</h2>'+''.join(f'<div class="tana"><h3><a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a></h3>{wall([g for g in A(gs) if g not in NEW[:8]][:4],"",rt,"row")}</div>' for a,b,_,gs in KIND[:5] if A(gs))+f'<p class="also">'+''.join(f'<a href="j/{a}.html">{t(b)}<span class="n">{len(A(gs))}</span></a>' for a,b,_,gs in KIND[5:] if A(gs))+'</p></section>'
-      +(sec(t('ゲーム以外のサービス'),wall(A(SV)[:4],'',rt,'row')) if A(SV) else '')+(sec(t('遊んだ人の感想'),f'<div class="vo">{"".join(vo)}</div>') if vo else '')+XV
+      +(sec(t('ゲーム以外のサービス'),wall(A(SV)[:4],'',rt,'row')) if A(SV) else '')+(sec(t('遊んだ人の感想'),f'<div class="vo">{"".join(vo)}</div>') if vo else '')+XV+suii(ALL,ADD,t,L)
       +f'</div><section class="call"><p>{t("次は、あなたの作品を。")}</p><a class="go" href="touroku.html">{t("作品を送る")}</a></section><div class="w">'+UN+(sec(t('運営者が作ったゲーム'),wall(A(own),'',rt,'row')) if A(own) else '')+f'</div><script id="nd" type="application/json">{nd}</script><script id="cd" type="application/json">{cd}</script><script src="{rt}konomi.js" defer></script><script src="{rt}chousen.js" defer></script><script src="{rt}docchi.js" defer></script>',
       ld=LD({'@type':'WebSite','name':SITE[L],'url':U(''),'inLanguage':LANGS[L][0],'publisher':{'@type':'Person','name':'Views Engineer','url':HP(),'sameAs':[XME]}},lst(A(NEW)[:8])))
     # 全部の作品。しぼり込みは itiran.js。動かなくても全部の作品へのリンクが並ぶ
