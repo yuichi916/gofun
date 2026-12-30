@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 sys.stdout.reconfigure(encoding='utf8'); S=pathlib.Path(__file__).parent.parent/'site'
 class H(SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
+ThreadingHTTPServer.request_queue_size=256 # 既定の5では画像の多い一覧ページで接続を断られる
 v=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(S))); threading.Thread(target=v.serve_forever,daemon=True).start(); B=f'http://127.0.0.1:{v.server_port}/'
 ng=[]; LG=['','en/','zh/','zh-hant/','ko/']; P=[p.relative_to(S).as_posix() for p in S.rglob('*.html')]; TX={p:(S/p).read_text('utf8') for p in P}
 for p,t in TX.items():
