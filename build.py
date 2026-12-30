@@ -58,7 +58,11 @@ def koe(g,rt):
     mine=''.join(one(k) for k in M if k['owner']); oth=''.join(one(k) for k in M if not k['owner'])
     return (f'<section><h2>{t("運営者の感想")}</h2>{mine}</section>' if mine else '')+f'''<section class="two" id="koe"><h2>{t("遊んだ人の感想")}</h2><div>{oth or f'<p>{t("まだありません。最初のひとりになってください。")}</p>'}
 <form id="kf" data-id="{g["id"]}" novalidate><label>{t("あなたの感想")}<textarea name="text" rows="3" maxlength="300" placeholder="{h(t("ひとことでも、作った人の力になります"))}"></textarea></label><label>{t("お名前")}<i>{t("任意")}</i><input type="text" name="name" maxlength="30" autocomplete="nickname"></label><div class="hp" aria-hidden="true"><input type="text" name="site" tabindex="-1" autocomplete="off"></div><p class="hint">{t("人が遊んだ感想だけを載せています。内容を確かめてから、このページに載せます。")}</p><p><button class="go" type="submit">{t("感想を送る")}</button></p><p id="kmsg" role="status"></p></form></div></section><script src="{rt}koe.js" defer></script>'''
-JSW=[w for f in('touroku.js','koe.js','sagasu.js') for w in re.findall(r"_\('([^']+)'\)",(R/f).read_text('utf8'))]
+def han(g,sv,rt):
+    # 押すだけの反応。0人のときは数字を出さない（作った人がさびしくならないように）
+    B=[('omoshiroi',t('便利だった') if sv else t('面白かった')),('mata',t('また使いたい') if sv else t('またやりたい')),('suki',t('雰囲気が好き')),('ouen',t('応援してる'))]
+    return f'<div class="han" id="han" data-id="{g["id"]}" role="group" aria-label="{h(t("ひと押しで伝える"))}"><p>{t("使ってみて、どうでしたか" if sv else "遊んでみて、どうでしたか")}</p>'+''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{x}<span></span></button>' for k,x in B)+f'<p id="hmsg" role="status"></p></div><script src="{rt}hannou.js" defer></script>'
+JSW=[w for f in('touroku.js','koe.js','sagasu.js','hannou.js') for w in re.findall(r"_\('([^']+)'\)",(R/f).read_text('utf8'))]
 FEEL=['すっきりしたい','頭を使いたい','のんびりしたい','点を競いたい','物語や景色にひたりたい']; SES=['1分くらい','5分くらい','じっくり']; WD=['言葉がいらない','日本語で遊べる','英語が読めれば']; HAND=['マウスだけ','キーボードも使う']
 PEN={} # ページごとの、在る言語
 OUT={}
@@ -106,7 +110,7 @@ def detail(g,rt):
     yk=t('このページは、日本語の紹介文をAIが訳したものです。'); yk='' if L=='ja' else f'<p>{yk}</p>'
     page(f'g/{g["id"]}.html',f'{r["title"]}｜{T(g,"one_line")}｜{SITE[L]}',T(g,'praise'),f'''<div style="{sty(g)}"><div class="band on-c">{tag}<h1>{h(c or T(g,"praise"))}</h1><p class="lead"><b>{h(r["title"])}</b>{h(T(g,"one_line"))}</p>{f'<p class="say">{h(T(g,"praise"))}</p>' if c else ''}</div>
 <div class="pw"><div class="big">{med}</div><p class="act"><a class="go" href="{h(g["url"])}" rel="noopener" data-goatcounter-click="asobu-{g["id"]}">{t("使ってみる" if sv else "遊んでみる")}</a><a class="sub" href="{h(share)}" rel="noopener">{t("Xで教える")}</a></p>
-<section class="read"><div><h2>{t("使ってみた" if sv else "遊んでみた")}</h2><p class="story" style="margin-top:26px">{h(T(g,"story"))}</p><p class="story" style="margin-top:26px"><b>{t("こんな人に")}</b><br>{h(T(g,"for_whom"))}</p></div>{fact}</section>
+{han(g,sv,rt)}<section class="read"><div><h2>{t("使ってみた" if sv else "遊んでみた")}</h2><p class="story" style="margin-top:26px">{h(T(g,"story"))}</p><p class="story" style="margin-top:26px"><b>{t("こんな人に")}</b><br>{h(T(g,"for_whom"))}</p></div>{fact}</section>
 {pr}{score}<section><h2>{t("よかったところ")}</h2><div class="good">{good}</div></section>
 {koe(g,rt)}{like}{free}<div class="note"><p>{made} {h(T(g,"how_far"))}</p><p>{t("確かめていないこと: ")}{h(T(g,"limits"))}</p>{yk}</div></div></div>''',f'm/{g["id"]}/og.jpg',ld,[l for l in LANGS if l=='ja' or l in g['tr']])
 def spots(gs,rt): return f'<div class="field"><div class="mw"><span class="t">{t("じっくり考える")}</span><span class="v">{t("のんびり")}</span><div class="map">'+''.join(f'<a class="sp" style="{sty(g)}" data-id="{g["id"]}" data-x="{g["traits"]["tempo"]}" data-y="{g["traits"]["think"]}" href="g/{g["id"]}.html" data-t="{h(g["review"]["title"])}" aria-label="{h(g["review"]["title"])}"><img src="{rt}m/{g["id"]}/{g["review"]["cover"]:03d}.webp" alt="" loading="lazy" width="1280" height="720"></a>' for g in gs)+f'<b class="tip" hidden></b></div><span class="v">{t("いそがしい")}</span><span class="b">{t("考えずに手が動く")}</span></div></div>'
@@ -162,7 +166,7 @@ if MISS: sys.exit(f'訳の無い言葉がある。python build.py --words → py
 for p in S.rglob('*.html'):
     if p.relative_to(S).as_posix() not in OUT: p.unlink()
 for p,b in OUT.items(): (S/p).parent.mkdir(parents=True,exist_ok=True); (S/p).write_text(b,'utf8')
-(S/'style.css').write_text(CSS,'utf8'); [shutil.copy(R/f,S/f) for f in('touroku.js','sagasu.js','koe.js','ugoki.js')]; (S/'.nojekyll').write_text('')
+(S/'style.css').write_text(CSS,'utf8'); [shutil.copy(R/f,S/f) for f in('touroku.js','sagasu.js','koe.js','hannou.js','ugoki.js')]; (S/'.nojekyll').write_text('')
 (S/'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#101214"/><text x="32" y="49" font-size="48" font-weight="900" font-family="Zen Kaku Gothic New,Yu Gothic,Hiragino Sans,sans-serif" text-anchor="middle" fill="#fff">初</text></svg>','utf8')
 # 共有されたときの絵（X は画像のアドレスごとに絵を覚える。大きく変えたら名前も変える）: 名前と、いま載っている作品の画面
 if rank:
