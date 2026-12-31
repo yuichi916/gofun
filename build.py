@@ -207,7 +207,8 @@ def build():
     js_=lambda x:json.dumps(x,ensure_ascii=False).replace('<','\\u003c'); th=lambda g:f't{g["review"]["cover"]:03d}'
     nd=js_([dict(id=g['id'],t=g['review']['title'],p=T(g,'one_line'),c=th(g),s=sty(g),v=int(bool(g['review']['video'])),a=int(datetime.datetime.fromisoformat(ADD[g['id']]).timestamp()*1000),**(dict(x=[g['traits']['tempo'],g['traits']['think']],f=g['traits']['feel']) if g.get('traits') else {})) for g in A(NEW)])
     cd=js_([dict(id=g['id'],t=g['review']['title'],c=f'{g["review"]["cover"]:03d}',s=sty(g),v=int(bool(g['review']['video'])),k=KI[g['id']]['value'][L],w=KI[g['id']]['what'][L]) for g in A(CH)])
-    def kyou(g,rt): return f'<a class="ichi kyou item" id="kyou" style="{sty(g)}" href="g/{g["id"]}.html#chousen"{vid(g,rt)}><div class="ph">{img(g,g["review"]["cover"],rt)}</div><div class="in"><h3>{h(g["review"]["title"])}</h3><p class="ka">{t("AIの記録")}</p><p class="kv">{h(KI[g["id"]]["value"][L])}</p><p class="kw">{h(KI[g["id"]]["what"][L])}</p></div></a>'
+    def dai(g): x=h(g["review"]["title"]); return f'<span lang="ja">{x}</span>' if L!='ja' and re.search('[ぁ-んァ-ヶ]',x) else x # 日本語の題名だと示す
+    def kyou(g,rt): return f'<a class="ichi kyou item" id="kyou" style="{sty(g)}" href="g/{g["id"]}.html#chousen"{vid(g,rt)}><div class="ph">{img(g,g["review"]["cover"],rt)}</div><div class="in"><h3>{dai(g)}</h3><p class="ka">{t("AIの記録")}</p><p class="kv">{h(KI[g["id"]]["value"][L])}</p><p class="kw">{h(KI[g["id"]]["what"][L])}</p></div></a>'
     can={'en':'英語','zh':'中国語','zh-hant':'中国語','ko':'韓国語'}.get(L,'日本語')
     dg=[g for g in tr if g['review']['video']]
     dd=js_([dict(id=g['id'],t=g['review']['title'],p=T(g,'one_line'),c=f'{g["review"]["cover"]:03d}',s=sty(g),x=[g['traits']['tempo'],g['traits']['think']],f=g['traits']['feel'],g=g['review']['genre'],l=int(g['traits']['words']=='言葉がいらない' or can in g['review']['languages']),e=max(1,round(g['review']['times'][g['traits']['first_shot']-1]))) for g in dg])

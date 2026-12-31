@@ -26,6 +26,8 @@ def allowed(u):
     return _h[h]
 frames, log, errors, acks = [], [], [], []
 BLOCK = ('goatcounter', 'google-analytics', 'googletagmanager', 'docs.google.com', 'clarity.ms')
+# 作品ごとに止める通信（ランキングへの自動の登録を禁じている作品では GOFUN_TOMERU=/api/ とする）。ふだんは空
+BLOCK += tuple(x for x in os.environ.get('GOFUN_TOMERU', '').split(',') if x)
 assert allowed(url) and (url.startswith('https://') or os.environ.get('GOFUN_LOCAL')), 'url'
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', headless=True, args=['--mute-audio', '--use-angle=d3d11', '--enable-gpu', '--autoplay-policy=no-user-gesture-required'])
