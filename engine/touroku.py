@@ -3,6 +3,8 @@ import json,sys,csv,io,re,pathlib,hashlib,urllib.request
 from urllib.parse import urlparse
 import websocket
 MARK=('【初見登録】','【五分あそび登録】')  # 後ろは前の名前
+def hada(u): # 計測用の utm_ を落として、同じ作品の二重登録を防ぐ
+    import re; return re.sub(r'\?$','',re.sub(r'(?<=[?&])utm_\w+=[^&#]*&?','',u)).rstrip('&').rstrip('/')
 def parse(b):
     # 「作った人から」より後ろは自由な文。前の項目と混ざらないよう先に切り離す
     a,_,pr=b.replace('\r','').partition('\n作った人から:\n')
@@ -55,7 +57,7 @@ def main():
                     x['again']=datetime.date.today().isoformat(); x.pop('failed',None); q.write_text(json.dumps(x,ensure_ascii=False,indent=1),'utf8'); print('もう一度',q.stem)
                 Z.append(key); D.write_text(json.dumps(Z),'utf8'); continue
             Z.append(key); D.write_text(json.dumps(Z),'utf8') # 載っていない作品なら、はじめての登録として扱う
-        if f.exists() or d['url'].rstrip('/') in {json.loads(q.read_text('utf8')).get('url','').rstrip('/') for q in (R/'data/games').glob('*.json')}: continue # 手で名前を付け直した登録も二重に入れない
+        if f.exists() or hada(d['url']) in {hada(json.loads(q.read_text('utf8')).get('url','')) for q in (R/'data/games').glob('*.json')}: continue # 手で名前を付け直した登録も二重に入れない
         if d['pr'] or d['web']:
             try: v=okpr(d)
             except Exception as e: v=dict(pr_ok=False,web_ok=False,why='確認できず '+str(e)[:80])
