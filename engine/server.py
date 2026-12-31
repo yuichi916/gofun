@@ -9,6 +9,8 @@ out = pathlib.Path(__file__).parent.parent / 'runs' / name
 (out/'shots').mkdir(parents=True, exist_ok=True); (out/'frames').mkdir(exist_ok=True)
 S = dict(run=False, played=0.0, n=0, f=0, done=False, frozen=False)
 import os, socket, ipaddress
+# 盤が画面に収まらない作品だけ、ブラウザの縮小表示と同じことをする（GOFUN_ZOOM=2 で50%表示）。ふだんは1。画像の大きさと座標は1280x720のまま
+Z = float(os.environ.get('GOFUN_ZOOM', '1'))
 from urllib.parse import urlparse
 _h = {}
 def allowed(u):
@@ -27,7 +29,7 @@ BLOCK = ('goatcounter', 'google-analytics', 'googletagmanager', 'docs.google.com
 assert allowed(url) and (url.startswith('https://') or os.environ.get('GOFUN_LOCAL')), 'url'
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', headless=True, args=['--mute-audio', '--use-angle=d3d11', '--enable-gpu', '--autoplay-policy=no-user-gesture-required'])
-    c = b.new_context(viewport=dict(width=W, height=H), locale='ja-JP', accept_downloads=False)
+    c = b.new_context(viewport=dict(width=round(W*Z), height=round(H*Z)), locale='ja-JP', accept_downloads=False)
     c.route('**/*', lambda r: r.continue_() if allowed(r.request.url) else r.abort())
     c.clock.install()
     pg = c.new_page()
@@ -59,17 +61,17 @@ with sync_playwright() as p:
         except Exception as e: errors.append('freeze:' + str(e)[:200])
     def act(a):
         k = a[0]
-        if k == 'click': pg.mouse.click(float(a[1]), float(a[2]))
-        elif k == 'move': pg.mouse.move(float(a[1]), float(a[2]), steps=6)
+        if k == 'click': pg.mouse.click(float(a[1])*Z, float(a[2])*Z)
+        elif k == 'move': pg.mouse.move(float(a[1])*Z, float(a[2])*Z, steps=6)
         elif k == 'drag':
-            q = [float(x) for x in a[1:]]
+            q = [float(x)*Z for x in a[1:]]
             pg.mouse.move(q[0], q[1]); pg.mouse.down()
             for i in range(2, len(q), 2): pg.mouse.move(q[i], q[i+1], steps=10); tick(30)
             pg.mouse.up()
         elif k == 'key':
             for x in a[1:]: pg.keyboard.press(x, delay=45); tick(45)
         elif k == 'hold': pg.keyboard.down(a[1]); tick(int(a[2])); pg.keyboard.up(a[1])
-        elif k == 'rclick': pg.mouse.click(float(a[1]), float(a[2]), button='right')
+        elif k == 'rclick': pg.mouse.click(float(a[1])*Z, float(a[2])*Z, button='right')
         elif k == 'type': pg.keyboard.type(' '.join(a[1:])[:60], delay=30)
         elif k == 'keys':  # 同時押し: keys 800 ArrowRight Space
             [pg.keyboard.down(x) for x in a[2:]]; tick(int(a[1])); [pg.keyboard.up(x) for x in a[2:]]
@@ -78,7 +80,7 @@ with sync_playwright() as p:
         else: raise ValueError('unknown ' + k)
     def shot():
         S['n'] += 1; f = out/'shots'/f"{S['n']:03d}.jpg"
-        r = cdp.send('Page.captureScreenshot', dict(format='jpeg', quality=85))
+        r = cdp.send('Page.captureScreenshot', dict(format='jpeg', quality=85, **(dict(clip=dict(x=0, y=0, width=round(W*Z), height=round(H*Z), scale=1/Z)) if Z != 1 else {})))
         f.write_bytes(base64.b64decode(r['data'])); return str(f).replace('\\', '/')
     def save():
         (out/'log.json').write_text(json.dumps(dict(url=url, load_sec=round(load, 1), played=S['played'], log=log, frames=frames, errors=errors), ensure_ascii=False, indent=1), encoding='utf8')
