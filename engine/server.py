@@ -8,13 +8,15 @@ W, H = 1280, 720
 out = pathlib.Path(__file__).parent.parent / 'runs' / name
 (out/'shots').mkdir(parents=True, exist_ok=True); (out/'frames').mkdir(exist_ok=True)
 S = dict(run=False, played=0.0, n=0, f=0, done=False, frozen=False)
-import socket, ipaddress
+import os, socket, ipaddress
 from urllib.parse import urlparse
 _h = {}
 def allowed(u):
     q = urlparse(u)
     if q.scheme in ('data', 'blob', 'about'): return True
     if q.scheme not in ('https', 'http', 'wss') or any(x in u for x in BLOCK): return False
+    # 取り寄せた体験版を手元で開くときだけ、指定した1つの行き先を通す（ふだんは空）
+    if os.environ.get('GOFUN_LOCAL') and f'{q.scheme}://{q.netloc}' == os.environ['GOFUN_LOCAL']: return True
     h = q.hostname or ''
     if h not in _h:
         try: _h[h] = all(ipaddress.ip_address(a[4][0]).is_global for a in socket.getaddrinfo(h, None))
@@ -22,7 +24,7 @@ def allowed(u):
     return _h[h]
 frames, log, errors, acks = [], [], [], []
 BLOCK = ('goatcounter', 'google-analytics', 'googletagmanager', 'docs.google.com', 'clarity.ms')
-assert url.startswith('https://') and allowed(url), 'url'
+assert allowed(url) and (url.startswith('https://') or os.environ.get('GOFUN_LOCAL')), 'url'
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', headless=True, args=['--mute-audio', '--use-angle=d3d11', '--enable-gpu', '--autoplay-policy=no-user-gesture-required'])
     c = b.new_context(viewport=dict(width=W, height=H), locale='ja-JP', accept_downloads=False)
