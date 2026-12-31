@@ -70,6 +70,10 @@ with sync_playwright() as p:
             pg.mouse.move(q[0], q[1]); pg.mouse.down()
             for i in range(2, len(q), 2): pg.mouse.move(q[i], q[i+1], steps=10); tick(30)
             pg.mouse.up()
+        elif k == 'press': # 長押し: press x y ms [x2 y2 ...]（押したまま ms 待ち、続きの点があればなぞってから離す）
+            pg.mouse.move(float(a[1])*Z, float(a[2])*Z); pg.mouse.down(); tick(min(int(a[3]), 5000))
+            for i in range(4, len(a), 2): pg.mouse.move(float(a[i])*Z, float(a[i+1])*Z, steps=10); tick(30)
+            pg.mouse.up()
         elif k == 'key':
             for x in a[1:]: pg.keyboard.press(x, delay=45); tick(45)
         elif k == 'hold': pg.keyboard.down(a[1]); tick(int(a[2])); pg.keyboard.up(a[1])

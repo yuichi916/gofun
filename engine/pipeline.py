@@ -40,7 +40,7 @@ def play(g):
             if 'ready' in l: break
         else: raise RuntimeError('開けない')
         import threading; threading.Thread(target=lambda:[None for _ in p.stdout],daemon=True).start()
-        return claude((ROOT/'engine/prompt.txt').read_text('utf8').replace('PORT',str(port)).replace('ゲームでない、開けない','開けない' if isS(g) else 'ゲームでない、開けない')+(SADD if isS(g) else '')+ptitle(g['url']),SPLAY if isS(g) else PLAY,[f'Bash(python engine/play.py {port} *)',f'Read(//{str(R)[0].lower()}/{R.as_posix()[3:]}/**)'],1200)
+        return claude((ROOT/'engine/prompt.txt').read_text('utf8').replace('PORT',str(port)).replace('ゲームでない、開けない','開けない' if isS(g) else 'ゲームでない、開けない')+(SADD if isS(g) else '')+ptitle(g['url'])+(('\n\n操作の説明（作者が作品の中に書いている遊び方から写したもの。操作の参考にだけ使う）: '+os.environ['GOFUN_SOUSA']) if os.environ.get('GOFUN_SOUSA') else ''),SPLAY if isS(g) else PLAY,[f'Bash(python engine/play.py {port} *)',f'Read(//{str(R)[0].lower()}/{R.as_posix()[3:]}/**)'],1200)
     finally:
         try: subprocess.run([sys.executable,'engine/play.py',str(port),'stop'],cwd=ROOT,capture_output=True,timeout=15); p.wait(15)
         except Exception: subprocess.run(['taskkill','/F','/T','/PID',str(p.pid)],capture_output=True)

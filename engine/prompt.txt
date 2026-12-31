@@ -2,7 +2,7 @@
 
 操作は、このコマンドだけ（画面は1280x720、座標は左上が0,0）:
 python engine/play.py PORT "click 640 360; wait 1000"
-使える命令（; でつなぐ）: click x y / move x y / drag x1 y1 x2 y2 x3 y3 ...（押したまま点を順になぞって離す） / key ArrowLeft x Space Enter ...（順に押す） / hold ArrowRight 800（ミリ秒押し続ける） / keys 800 ArrowRight Space（同時に押し続ける） / rclick x y / type 文字 / scroll 400 / wait 2000（ミリ秒）
+使える命令（; でつなぐ）: click x y / move x y / drag x1 y1 x2 y2 x3 y3 ...（押したまま点を順になぞって離す） / press x y 800（長押し。続けて x2 y2 ... と書くと、押したままなぞって離す） / key ArrowLeft x Space Enter ...（順に押す） / hold ArrowRight 800（ミリ秒押し続ける） / keys 800 ArrowRight Space（同時に押し続ける） / rclick x y / type 文字 / scroll 400 / wait 2000（ミリ秒）
 返事の shot の画像を Read で見て、次の手を決めます。left_sec が残り時間です。0 になるか、50回ほど操作したら終わりにします。
 
 守ること
