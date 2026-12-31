@@ -4,7 +4,7 @@ R=pathlib.Path(__file__).parent.parent; NEW=2; MAX=5; LOG=R/'tmp/daily.log'; LOG
 PY=sys.executable.replace('pythonw','python')
 def run(*a,t=600):
     # 黒い画面を出さない。子の子にも引き継がれる
-    try: r=subprocess.run([PY,*a] if a[0].endswith('.py') else a,cwd=R,capture_output=True,encoding='utf8',errors='replace',timeout=t,creationflags=0x08000000); c,o=r.returncode,(r.stdout+r.stderr)[-700:]
+    try: r=subprocess.run([PY,*a] if a[0].endswith('.py') else a,cwd=R,capture_output=True,encoding='utf8',errors='replace',timeout=t,creationflags=0x08000000); c,o=r.returncode,r.stdout[-700:]+('\n[err] '+r.stderr[-400:] if r.stderr else '')
     except Exception as e: c,o=1,str(e)[:300]
     with LOG.open('a',encoding='utf8') as f: f.write(f'[{time.strftime("%m/%d %H:%M")}] {a[0]} {c} {o}\n')
     return c

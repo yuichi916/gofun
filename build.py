@@ -149,9 +149,10 @@ def mno(gs): # 同じ数は同じ順位
     o={}
     for i,g in enumerate(gs,1): o[g['id']]=next((o[x['id']] for x in gs[:i-1] if npt(x)==npt(g)),i)
     return o
+def dai(g): x=h(g["review"]["title"]); return f'<span lang="ja">{x}</span>' if L!='ja' and re.search('[ぁ-んァ-ヶ]',x) else x # 日本語の題名だと示す
 def mitem(g,i,up,rt):
     n=NK[g['id']]; sv=g.get('kind')=='service'; B=[('omoshiroi','便利だった' if sv else '面白かった'),('mata','また使いたい' if sv else 'またやりたい'),('suki','雰囲気が好き'),('ouen','応援してる')]
-    return f'<a class="item" style="{sty(g)}" href="{up}g/{g["id"]}.html"{vid(g,rt)}><div class="ph"><img src="{rt}m/{g["id"]}/t{g["review"]["cover"]:03d}.webp" alt="" width="640" height="360" loading="lazy"></div><div class="cap"><span class="n no">{i}</span><h3>{h(g["review"]["title"])}{gloss(g)}</h3><span class="pt"><b class="n">{npt(g)}</b></span><p class="hk">'+''.join(f'<span>{t(x)} {n[k]}</span>' for k,x in B if n.get(k))+'</p></div></a>'
+    return f'<a class="item" style="{sty(g)}" href="{up}g/{g["id"]}.html"{vid(g,rt)}><div class="ph"><img src="{rt}m/{g["id"]}/t{g["review"]["cover"]:03d}.webp" alt="" width="640" height="360" loading="lazy"></div><div class="cap"><span class="n no">{i}</span><h3>{dai(g)}{gloss(g)}</h3><span class="pt"><b class="n">{npt(g)}</b></span><p class="hk">'+''.join(f'<span>{t(x)} {n[k]}</span>' for k,x in B if n.get(k))+'</p></div></a>'
 def pick(gs,n=8):
     # 入口の段は、同じ作者を2本まで（まとめて届いた日に1人で埋まらないように）
     c=Counter(); o=[]
@@ -207,7 +208,6 @@ def build():
     js_=lambda x:json.dumps(x,ensure_ascii=False).replace('<','\\u003c'); th=lambda g:f't{g["review"]["cover"]:03d}'
     nd=js_([dict(id=g['id'],t=g['review']['title'],p=T(g,'one_line'),c=th(g),s=sty(g),v=int(bool(g['review']['video'])),a=int(datetime.datetime.fromisoformat(ADD[g['id']]).timestamp()*1000),**(dict(x=[g['traits']['tempo'],g['traits']['think']],f=g['traits']['feel']) if g.get('traits') else {})) for g in A(NEW)])
     cd=js_([dict(id=g['id'],t=g['review']['title'],c=f'{g["review"]["cover"]:03d}',s=sty(g),v=int(bool(g['review']['video'])),k=KI[g['id']]['value'][L],w=KI[g['id']]['what'][L]) for g in A(CH)])
-    def dai(g): x=h(g["review"]["title"]); return f'<span lang="ja">{x}</span>' if L!='ja' and re.search('[ぁ-んァ-ヶ]',x) else x # 日本語の題名だと示す
     def kyou(g,rt): return f'<a class="ichi kyou item" id="kyou" style="{sty(g)}" href="g/{g["id"]}.html#chousen"{vid(g,rt)}><div class="ph">{img(g,g["review"]["cover"],rt)}</div><div class="in"><h3>{dai(g)}</h3><p class="ka">{t("AIの記録")}</p><p class="kv">{h(KI[g["id"]]["value"][L])}</p><p class="kw">{h(KI[g["id"]]["what"][L])}</p></div></a>'
     can={'en':'英語','zh':'中国語','zh-hant':'中国語','ko':'韓国語'}.get(L,'日本語')
     dg=[g for g in tr if g['review']['video']]
@@ -219,7 +219,7 @@ def build():
     hero=f'''<section class="stage on-c" style="{sty(a)}"><div class="say"><h1>{t("作ったのに<br>遊ばれない、を<br>終わらせる。")}</h1><p>{t("個人で作ったゲームやサービスに、最初の紹介ページを。アドレスを送るだけ、無料です。<b>AIを使って作ったものも、すべてOK。</b>")}</p><p class="act"><a class="go" href="touroku.html">{t("作品を送る")}</a><a class="sub" href="#docchi">{t("遊ぶ1本をさがす")}</a></p></div><div class="scr"><video class="on" src="{rt}m/{a["id"]}/v.mp4" poster="{rt}m/{a["id"]}/{a["review"]["cover"]:03d}.webp" muted loop playsinline aria-hidden="true"></video><video muted loop playsinline aria-hidden="true"></video><div class="now"><a href="g/{a["id"]}.html">{h(a["review"]["title"])}</a><button type="button" data-a="{h(t("止める"))}" data-b="{h(t("動かす"))}">{t("止める")}</button></div></div></section><script id="sd" type="application/json">{sd}</script>'''
     wor=f'<section class="two"><h2>{t("ひとりで作っていると")}</h2><dl class="wor">'+''.join(f'<div><dt>{"「"+x+"」" if L=="ja" else t(x)}</dt><dd>{t(y)}</dd></div>' for x,y in WORRY)+'</dl></section>'
     [t(x) for x,_ in WORRY]
-    r1=A(rank)[0]; ichi=f'<a class="ichi item" style="{sty(r1)}" href="g/{r1["id"]}.html"{vid(r1,rt)}><div class="ph">{img(r1,r1["review"]["cover"],rt)}</div><div class="in"><span class="n">{NO[r1["id"]]}</span><h3>{h(r1["review"]["title"])}{gloss(r1)}</h3><p>{h(T(r1,"praise"))}</p><span class="pt"><b class="n">{r1["review"]["total"]}</b>/40</span></div></a>'
+    r1=A(rank)[0]; ichi=f'<a class="ichi item" style="{sty(r1)}" href="g/{r1["id"]}.html"{vid(r1,rt)}><div class="ph">{img(r1,r1["review"]["cover"],rt)}</div><div class="in"><span class="n">{NO[r1["id"]]}</span><h3>{dai(r1)}{gloss(r1)}</h3><p>{h(T(r1,"praise"))}</p><span class="pt"><b class="n">{r1["review"]["total"]}</b>/40</span></div></a>'
     sh=lambda ti,m='',i='':f'<div class="sh"><h2{i}>{ti}</h2>{m}</div>'; go=lambda u,x,a='':f'<a class="sub" href="{u}"{a}>{x}</a>'; sec=lambda ti,b,m='':f'<section>{sh(ti,m)}{b}</section>'; grid=lambda gs,c='':f'<div class="grid {c}">'+''.join(item(g,NO.get(g['id']),'',rt) for g in gs)+'</div>'
     xs=[xk(k,f'<a href="g/{k["id"]}.html">{h(names[k["id"]])}</a>' if k['id'] in names else '') for k in XK][:6]
     XV=sec(t("Xに届いた声"),f'<div class="vo">{"".join(xs)}</div>',go(KOKUCHI,t("Xでほかの声を読む・返信する"),' rel="noopener"')) if xs else ''
