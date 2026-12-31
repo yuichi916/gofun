@@ -175,7 +175,7 @@ def detail(g,rt):
     if g.get('web'): F.append((t('Webサイト'),f'<a href="{h(g["web"])}" rel="nofollow ugc noopener" data-goatcounter-click="web-{g["id"]}">{h(re.sub("^https?://(www[.])?","",g["web"]).strip("/")[:40])}</a>'))
     kp=lambda n:next((k for k in KIND if g in k[3] and k[1]==n),None); kl=lambda n:f'<a href="{up}j/{kp(n)[0]}.html">{t(n)}</a>' if kp(n) else t(n)
     if not sv: F.append((t('種類'),kl(r['genre'])))
-    F.append((t('言語'),h(re.split('[（(]',T(g,'languages'))[0].strip()[:40])+(f'<br>{kl("言葉がいらない")}' if kp('言葉がいらない') else '')))
+    F.append((t('言語'),h(re.split('[（(]',T(g,'languages'))[0].strip()[:90 if L=='en' else 40])+(f'<br>{kl("言葉がいらない")}' if kp('言葉がいらない') else '')))
     if f.get('session'): F.append((t('1回の長さ'),kl(f['session'])))
     if f.get('hands') in HAND: F.append((t('操作'),kl(f['hands'])))
     fact='<dl class="fact">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in F)+'</dl>'
