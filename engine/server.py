@@ -33,7 +33,8 @@ with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', headless=True, args=['--mute-audio', '--use-angle=d3d11', '--enable-gpu', '--autoplay-policy=no-user-gesture-required'])
     c = b.new_context(viewport=dict(width=round(W*Z), height=round(H*Z)), locale='ja-JP', accept_downloads=False)
     c.route('**/*', lambda r: r.continue_() if allowed(r.request.url) else r.abort())
-    c.clock.install()
+    JITSU = os.environ.get('GOFUN_JITSU') # 時計を止めると固まる大きな作品（読み込みが終わらない等）は、実時間のまま遊ぶ
+    if not JITSU: c.clock.install()
     pg = c.new_page()
     c.on('page', lambda q: q.close() if q != pg else None)
     pg.on('pageerror', lambda e: errors.append(str(e)[:300]))
@@ -59,6 +60,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(min(15, left * 1000))
     def tr(x): print(round(time.time() % 1000, 2), x, flush=True)
     def freeze():
+        if JITSU: return
         try: c.clock.pause_at((pg.evaluate('Date.now()') + 30) / 1000); S['frozen'] = True
         except Exception as e: errors.append('freeze:' + str(e)[:200])
     def act(a):
