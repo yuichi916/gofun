@@ -20,8 +20,9 @@ try:
         g=json.loads(p.read_text('utf8'))
         if not g.get('review') and (R/f'tmp/{p.stem}.log').exists():
             g['tries']=g.get('tries',0)+1; g['failed']=g['tries']>=3; p.write_text(json.dumps(g,ensure_ascii=False,indent=1),'utf8')
+    kakunin=run('engine/kakunin.py',t=3600) # 二重登録とまねを公開の前に確かめる。失敗したら公開しない
     run('engine/traits.py',t=1200); run('engine/duel.py',t=1200); run('engine/kiroku.py',t=1200); run('engine/xkoe.py','check'); run('engine/ninki.py',t=900); run('engine/yaku.py','games',t=1800); run('engine/kyatchi.py',t=1800) # 訳せなかった作品は日本語だけで出し、次の日にまた試す
-    if run('build.py')==0 and run('engine/kensa.py',t=300)==0:
+    if kakunin==0 and run('build.py')==0 and run('engine/kensa.py',t=300)==0:
         run('git','add','-A'); run('git','commit','-m','きょうの分\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'); run('git','push',t=300)
     for d in (R/'runs').glob('*'):
         if time.time()-d.stat().st_mtime>14*86400: shutil.rmtree(d,ignore_errors=True)
